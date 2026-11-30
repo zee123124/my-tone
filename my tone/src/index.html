@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="description" content="لعبة الإيقاع والقافية العربية — انطق الكلمة عند نبضتها واصنع قافيتك.">
+    <title>لعبة الإيقاع والقافية العربية</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+<div class="app">
+
+    <header class="topbar">
+        <button class="brand" id="homeLink" type="button" aria-label="الرئيسية">
+            <span class="brand-mark">♪</span>
+            <span class="brand-text">
+                <strong>نغمة</strong>
+                <small>الإيقاع والقافية</small>
+            </span>
+        </button>
+        <div class="topbar-actions">
+            <span class="xp-chip"><span id="headerRank">🥉</span> <span id="headerXp">Lv 1 · 0 XP</span></span>
+            <button class="icon-btn" id="headerStatsBtn" type="button" title="إحصائياتي" aria-label="إحصائياتي">📊</button>
+            <button class="icon-btn" id="headerSettingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">⚙️</button>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <!-- ================= الرئيسية ================= -->
+        <section class="screen active" data-screen="home">
+            <div class="hero">
+                <p class="eyebrow">مرحبًا بك في</p>
+                <h1 class="hero-title">لعبة الإيقاع والقافية</h1>
+                <p class="hero-sub">استمع للإيقاع، انطق كلمة القافية في لحظتها، واصنع سلسلة ممتازة.</p>
+                <div class="hero-actions">
+                    <button class="btn primary big" id="quickPlayBtn" type="button">▶ العب الآن</button>
+                    <button class="btn big" id="levelsBtn" type="button">🗺️ المراحل</button>
+                </div>
+            </div>
+
+            <div class="card rank-card">
+                <div class="rank-head">
+                    <span class="rank-icon" id="homeRankIcon">🥉</span>
+                    <div>
+                        <strong id="homeRankName">برونزي</strong>
+                        <small id="homeLevel">المستوى 1</small>
+                    </div>
+                    <span class="rank-streak" title="أيام متتالية">🔥 <span id="homeStreak">0</span></span>
+                </div>
+                <div class="xp-bar"><div id="homeXpFill" class="xp-fill"></div></div>
+                <div class="xp-meta">
+                    <span id="homeXpText">0 / 300 XP</span>
+                    <span><span id="homeStars">0</span> نجمة · <span id="homeAchievements">0/22</span> إنجاز</span>
+                </div>
+            </div>
+
+            <button class="card daily-card" id="dailyBtn" type="button">
+                <span class="daily-icon">📅</span>
+                <span class="daily-body">
+                    <strong>التحدي اليومي</strong>
+                    <small>نفس الكلمات والإيقاع لكل اللاعبين اليوم</small>
+                </span>
+                <span class="daily-state" id="dailyState">لم يُلعب بعد</span>
+            </button>
+
+            <div class="quick-grid">
+                <button class="quick-card" id="modesBtn" type="button"><span>🎮</span><strong>أنماط اللعب</strong><small>حر · تحدي · بقاء · تدريب</small></button>
+                <button class="quick-card" id="statsBtn" type="button"><span>📊</span><strong>إحصائياتي</strong><small>دقة · كومبو · إنجازات</small></button>
+                <button class="quick-card" id="settingsBtn" type="button"><span>⚙️</span><strong>الإعدادات</strong><small>معايرة · صوت · مظهر</small></button>
+            </div>
+        </section>
+
+        <!-- ================= الأنماط ================= -->
+        <section class="screen" data-screen="modes">
+            <div class="section-head">
+                <button class="back-btn" data-back type="button">→ رجوع</button>
+                <h2>أنماط اللعب</h2>
+            </div>
+            <div class="mode-list" id="modeList"></div>
+
+            <h3 class="sub-head">اختر الإيقاع الافتراضي</h3>
+            <p class="muted">يُستخدم في الأنماط الحرة. المراحل والتحدي اليومي لها إيقاعها الخاص.</p>
+            <div class="beat-picker" id="beatPicker"></div>
+
+            <h3 class="sub-head">الصعوبة</h3>
+            <label class="field">
+                <span>مستوى التحدي في الأنماط الحرة</span>
+                <select id="setDifficulty">
+                    <option value="beginner">مبتدئ — نوافذ أوسع وسرعة أهدأ</option>
+                    <option value="normal">عادي — التجربة القياسية</option>
+                    <option value="pro">متقدم — نوافذ أضيق وسرعة أعلى</option>
+                </select>
+            </label>
+        </section>
+
+        <!-- ================= المراحل ================= -->
+        <section class="screen" data-screen="levels">
+            <div class="section-head">
+                <button class="back-btn" data-back type="button">→ رجوع</button>
+                <h2>المراحل</h2>
+            </div>
+            <p class="levels-progress" id="levelsProgress">0 / 100 مكتملة</p>
+            <p class="muted">أكمل مرحلة بنجمة واحدة على الأقل لفتح التالية. الدقة الأعلى = نجوم أكثر.</p>
+            <div class="levels-grid" id="levelsGrid"></div>
+        </section>
+
+        <!-- ================= اللعب ================= -->
+        <section class="screen" data-screen="play">
+            <div class="play-head">
+                <div>
+                    <span class="eyebrow" id="playMode">وضع</span>
+                    <h2 id="playTitle">—</h2>
+                </div>
+                <div class="timer hidden" id="timerWrap">
+                    <small>متبقٍّ</small>
+                    <strong id="playTimer">1:00</strong>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div id="status" class="status" aria-live="polite">جاهز للبدء</div>
+                <div id="micStatus" class="mic-status">الميكروفون معطّل</div>
+
+                <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+
+                <div class="beats" id="beats" aria-hidden="true">
+                    <span class="beat-dot"></span>
+                    <span class="beat-dot"></span>
+                    <span class="beat-dot"></span>
+                    <span class="beat-dot"></span>
+                </div>
+                <div id="barLabel" class="bar-label">—</div>
+
+                <div class="word-row">
+                    <span class="multiplier" id="multiplier" title="مضاعف الكومبو">×1</span>
+                    <div id="word" class="word">؟</div>
+                </div>
+                <div id="hint" class="hint">الكلمة تظهر قبل لحظتها ببيتين — انطق عند وصول النبضة.</div>
+                <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+                <div class="vu" aria-hidden="true">
+                    <div class="vu-fill" id="vuFill"></div>
+                    <div class="vu-threshold" id="vuThreshold"></div>
+                </div>
+
+                <div class="scoreboard" id="scoreboard">
+                    <div class="score-card"><span id="score">0</span><label>النقاط</label></div>
+                    <div class="score-card"><span id="combo">×0</span><label>كومبو</label></div>
+                    <div class="score-card"><span id="acc">100%</span><label>الدقة</label></div>
+                    <div class="score-card"><span id="bestCombo">×0</span><label>أفضل كومبو</label></div>
+                </div>
+
+                <div class="practice-note hidden" id="practiceNote">وضع التدريب: بلا نقاط — ركّز على التوقيت فقط.</div>
+
+                <div class="controls">
+                    <button id="pauseBtn" class="btn" type="button">⏸ إيقاف مؤقت</button>
+                    <button id="micBtn" class="btn" type="button">🔇 الميكروفون: متوقف</button>
+                    <button id="hitBtn" class="btn primary" type="button">🎙️ نطق يدوي (مسافة)</button>
+                    <button id="stopBtn" class="btn danger" type="button">⏹ إنهاء</button>
+                </div>
+
+                <details class="debug" id="debugPanel">
+                    <summary>لوحة التصحيح (Debug)</summary>
+                    <div id="debugLine" class="debug-line">—</div>
+                    <label class="field inline">
+                        معايرة التأخير:
+                        <input id="latencyInput" type="number" value="0" step="5" min="-300" max="300" inputmode="numeric">
+                        مللي ثانية <span id="latencyVal">0ms</span>
+                    </label>
+                    <p class="muted small">اختصارات: مسافة = نطق يدوي · K = تخطي الكلمة (وضع المطوّر) · Esc = إيقاف مؤقت.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ================= النتائج ================= -->
+        <section class="screen" data-screen="results">
+            <div class="result-card">
+                <h2 id="resTitle">انتهت الجولة</h2>
+                <p class="result-level" id="resLevelName"></p>
+                <div class="result-stars" id="resStars">★★★</div>
+                <p class="new-best hidden" id="resBest">🏆 رقم شخصي جديد!</p>
+
+                <div class="result-score">
+                    <strong id="resScore">0</strong>
+                    <span>نقطة</span>
+                </div>
+
+                <div class="result-grid">
+                    <div><span id="resAccuracy">0%</span><label>الدقة</label></div>
+                    <div><span id="resPerfect">0</span><label>ممتاز</label></div>
+                    <div><span id="resGood">0</span><label>جيد</label></div>
+                    <div><span id="resMiss">0</span><label>فائت</label></div>
+                    <div><span id="resCombo">×0</span><label>أفضل كومبو</label></div>
+                    <div><span id="resRounds">1</span><label>جولات</label></div>
+                </div>
+
+                <div class="xp-award" id="resXp">+0 XP</div>
+                <div class="result-achievements hidden" id="resAchievements"></div>
+
+                <div class="result-actions">
+                    <button class="btn primary" id="resRetry" type="button">إعادة</button>
+                    <button class="btn" id="resNext" type="button">المرحلة التالية ←</button>
+                    <button class="btn ghost" id="resMenu" type="button">القائمة الرئيسية</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= الإعدادات ================= -->
+        <section class="screen" data-screen="settings">
+            <div class="section-head">
+                <button class="back-btn" data-back type="button">→ رجوع</button>
+                <h2>الإعدادات</h2>
+            </div>
+
+            <div class="card settings-group">
+                <h3>المظهر والصوت</h3>
+                <label class="field">
+                    <span>الوضع</span>
+                    <select id="setTheme">
+                        <option value="dark">ليلي</option>
+                        <option value="light">نهاري</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>مستوى الصوت: <b id="setVolumeVal">80%</b></span>
+                    <input id="setVolume" type="range" min="0" max="100" step="5" value="80">
+                </label>
+            </div>
+
+            <div class="card settings-group">
+                <h3>الميكروفون والمعايرة</h3>
+                <label class="switch-field">
+                    <input id="setMicEnabled" type="checkbox" checked>
+                    <span>تفعيل الميكروفون تلقائيًا عند بدء الجولة</span>
+                </label>
+                <label class="field">
+                    <span>عتبة كشف الكلام: <b id="setMicThresholdVal">20</b></span>
+                    <input id="setMicThreshold" type="range" min="5" max="120" step="1" value="20">
+                </label>
+                <div class="mic-test">
+                    <button class="btn" id="micTestBtn" type="button">🎙️ اختبار الميكروفون</button>
+                    <span id="micTestStatus" class="muted small">—</span>
+                    <div class="vu" aria-hidden="true">
+                        <div class="vu-fill" id="setVuFill"></div>
+                        <div class="vu-threshold" id="setVuThreshold"></div>
+                    </div>
+                </div>
+                <label class="field">
+                    <span>تأخير المعايرة: <b id="setLatencyVal">0ms</b></span>
+                    <input id="setLatency" type="range" min="-200" max="200" step="5" value="0">
+                </label>
+                <details class="calibration">
+                    <summary>كيف أعاير التأخير؟</summary>
+                    <ol>
+                        <li>العب جولة واحدة وشاهد القيمة بالمللي ثانية في رسالة التقييم (متأخر/مبكر).</li>
+                        <li>إذا كانت معظم النتائج «متأخرة» بمقدار ثابت، ارفع المعايرة بنفس المقدار.</li>
+                        <li>إذا كانت «مبكرة» بمقدار ثابت، أنقص المعايرة بنفس المقدار.</li>
+                        <li>المعايرة تُطرح من زمن الكشف، لذا تعوّض تأخير الميكروفون والسماعات.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="card settings-group">
+                <h3>المطوّر</h3>
+                <label class="switch-field">
+                    <input id="setDevMode" type="checkbox">
+                    <span>إظهار لوحة التصحيح وتفعيل مفتاح K لتخطي الكلمة</span>
+                </label>
+                <button class="btn danger wide" id="resetProgress" type="button">🗑️ مسح كل التقدم</button>
+            </div>
+        </section>
+
+        <!-- ================= الإحصائيات ================= -->
+        <section class="screen" data-screen="stats">
+            <div class="section-head">
+                <button class="back-btn" data-back type="button">→ رجوع</button>
+                <h2>إحصائياتي</h2>
+            </div>
+
+            <div class="card rank-card">
+                <div class="rank-head">
+                    <span class="rank-icon" id="statsRankIcon">🥉</span>
+                    <div>
+                        <strong id="statsRankName">برونزي</strong>
+                        <small id="statsLevel">المستوى 1</small>
+                    </div>
+                    <span class="muted" id="statsXpText">0 XP</span>
+                </div>
+                <div class="xp-bar"><div id="statsXpFill" class="xp-fill"></div></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat"><span id="statRounds">0</span><label>جولات</label></div>
+                <div class="stat"><span id="statPerfects">0</span><label>ممتاز</label></div>
+                <div class="stat"><span id="statBestCombo">0</span><label>أفضل كومبو</label></div>
+                <div class="stat"><span id="statBestScore">0</span><label>أفضل نتيجة</label></div>
+                <div class="stat"><span id="statAccuracy">0%</span><label>الدقة العامة</label></div>
+                <div class="stat"><span id="statStars">0</span><label>نجوم</label></div>
+                <div class="stat"><span id="statLevels">0</span><label>مراحل مكتملة</label></div>
+                <div class="stat"><span id="statDailyStreak">0</span><label>تحديات يومية متتالية</label></div>
+                <div class="stat"><span id="statDayStreak">0</span><label>أيام لعب متتالية</label></div>
+            </div>
+
+            <h3 class="sub-head">آخر 10 جلسات</h3>
+            <div class="sessions" id="sessionsList"></div>
+
+            <h3 class="sub-head">الإنجازات <span class="muted" id="achCount"></span></h3>
+            <div class="achievements" id="achievementsGrid"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>صُنع بـ Tone.js · يعمل دون اتصال بعد أول زيارة</span>
+    </footer>
+</div>
+
+<!-- ================= إيقاف مؤقت ================= -->
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="إيقاف مؤقت">
+    <div class="overlay-card">
+        <h2>إيقاف مؤقت</h2>
+        <p class="muted">الإيقاع متوقف. خذ نفسًا وعُد.</p>
+        <div class="overlay-actions">
+            <button class="btn primary" id="resumeBtn" type="button">▶ استئناف</button>
+            <button class="btn" id="pauseStopBtn" type="button">⏹ إنهاء الجولة</button>
+            <button class="btn ghost" id="pauseMenuBtn" type="button">القائمة الرئيسية</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/tone.js"></script>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

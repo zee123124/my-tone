@@ -1,0 +1,27 @@
+{
+  "name": "نغمة — لعبة الإيقاع والقافية العربية",
+  "short_name": "نغمة",
+  "description": "استمع للإيقاع، انطق كلمة القافية في لحظتها، واصنع سلسلة ممتازة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080a0f",
+  "theme_color": "#0a0c10",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

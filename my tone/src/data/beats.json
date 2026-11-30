@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "boom-bap-96",
+      "name": "بوم باب",
+      "style": "boom-bap",
+      "bpm": 96,
+      "bars": 8,
+      "difficulty": 2,
+      "pattern": "boom-bap",
+      "color": "#f5a623",
+      "desc": "إيقاع راب كلاسيكي متوسط السرعة — مناسب للمبتدئين."
+    },
+    {
+      "id": "trap-80",
+      "name": "تراب بطيء",
+      "style": "trap",
+      "bpm": 80,
+      "bars": 8,
+      "difficulty": 1,
+      "pattern": "trap",
+      "color": "#8b5cf6",
+      "desc": "تراب هادئ بسرعة منخفضة — مساحة أكبر للنطق."
+    },
+    {
+      "id": "old-school-90",
+      "name": "أولد سكول",
+      "style": "old-school",
+      "bpm": 90,
+      "bars": 8,
+      "difficulty": 2,
+      "pattern": "old-school",
+      "color": "#22c55e",
+      "desc": "راب تسعيني بضربات واضحة."
+    },
+    {
+      "id": "house-110",
+      "name": "فور أون ذا فلور",
+      "style": "house",
+      "bpm": 110,
+      "bars": 8,
+      "difficulty": 3,
+      "pattern": "house",
+      "color": "#06b6d4",
+      "desc": "إيقاع رباعي سريع — تحدٍّ للإحساس بالزمن."
+    },
+    {
+      "id": "maqsum-120",
+      "name": "مقسوم سريع",
+      "style": "arabic",
+      "bpm": 120,
+      "bars": 8,
+      "difficulty": 4,
+      "pattern": "maqsum",
+      "color": "#ef4444",
+      "desc": "مقسوم عربي سريع — أقرب لإحساس الطرب."
+    }
+  ]
+}

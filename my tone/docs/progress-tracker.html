@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متتبع التقدم | لعبة الإيقاع والقافية العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10; --surface:#12151c; --surface-2:#1a1e28; --surface-3:#222736;
+  --border:#2a3040; --text:#e8eaf0; --text-dim:#9aa3b5; --text-faint:#6b7488;
+  --accent:#f5a623; --accent-2:#ff6b4a; --green:#2ecc71; --blue:#4a9eff;
+  --red:#ef4444; --radius:12px; --radius-sm:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+.container{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+
+/* Top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;position:sticky;top:12px;z-index:50;backdrop-filter:blur(8px)}
+.topbar h1{font-size:17px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.topbar .saved{font-size:12px;color:var(--text-faint);margin-top:2px}
+.topbar .actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;transition:all .15s}
+button:hover{background:var(--surface-3);border-color:#3a4255}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#000;border:none}
+button.primary:hover{opacity:.9}
+button.danger{color:var(--red);border-color:rgba(239,68,68,.3)}
+button.small{padding:4px 10px;font-size:12px}
+
+/* Sections */
+section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+section h2{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+section h2 .badge{font-size:10px;font-weight:700;background:rgba(245,166,35,.12);color:var(--accent);padding:3px 10px;border-radius:20px}
+
+/* Status panel */
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-faint);margin-bottom:5px}
+.field input,.field textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-family:inherit;font-size:13.5px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+
+/* Progress bars */
+.phase-overview{display:grid;gap:8px;margin-bottom:18px}
+.phase-bar{display:flex;align-items:center;gap:10px;font-size:12px}
+.phase-bar .label{width:160px;color:var(--text-dim);font-weight:600;flex-shrink:0}
+.phase-bar .track{flex:1;height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden}
+.phase-bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s;border-radius:4px}
+.phase-bar .pct{width:38px;text-align:left;color:var(--text-faint);font-weight:700}
+
+/* Phases */
+.phase{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+.phase-header{background:var(--surface-3);padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phase-header:hover{background:#262c3a}
+.phase-header h3{font-size:14px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.phase-header .goal{font-size:11.5px;color:var(--text-faint);font-weight:400;margin-top:3px}
+.phase-header .meta{font-size:11px;color:var(--accent);font-weight:800;white-space:nowrap}
+.phase-body{padding:12px 16px;display:none}
+.phase.open .phase-body{display:block}
+
+/* Tasks */
+.task{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px dotted var(--border);font-size:13.5px;color:var(--text-dim);cursor:pointer}
+.task:last-child{border-bottom:none}
+.task input[type="checkbox"]{width:17px;height:17px;margin-top:4px;cursor:pointer;accent-color:var(--green);flex-shrink:0}
+.task.done span{text-decoration:line-through;opacity:.5}
+.task .del{margin-right:auto;background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:14px;padding:0 4px;opacity:0;transition:opacity .15s}
+.task:hover .del{opacity:1}
+.task .del:hover{color:var(--red)}
+.add-task{display:flex;gap:6px;margin-top:8px}
+.add-task input{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-family:inherit;font-size:12.5px}
+.add-task input:focus{outline:none;border-color:var(--accent)}
+
+/* Logs */
+.entry{display:flex;gap:10px;padding:9px 12px;background:var(--surface-2);border-right:3px solid var(--accent);border-radius:6px;margin-bottom:8px;font-size:13px}
+.entry .date{color:var(--accent);font-weight:700;font-size:11.5px;white-space:nowrap}
+.entry .body{color:var(--text-dim);flex:1}
+.entry .del{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:13px;padding:0 4px;opacity:.5}
+.entry .del:hover{color:var(--red);opacity:1}
+.entry.decision{border-right-color:var(--blue)}
+.entry.decision .date{color:var(--blue)}
+.entry.idea{border-right-color:#a855f7}
+.entry.idea .date{color:#a855f7}
+
+.form-row{display:flex;gap:6px;margin-bottom:10px}
+.form-row input,.form-row textarea{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:13px;resize:none}
+.form-row input:focus,.form-row textarea:focus{outline:none;border-color:var(--accent)}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#000;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;transition:transform .3s;z-index:999;box-shadow:0 8px 24px rgba(46,204,113,.4)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:700px;width:100%;max-height:80vh;display:flex;flex-direction:column}
+.modal-content h3{margin-bottom:10px}
+.modal-content textarea{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:12px;color:var(--text);font-family:monospace;font-size:12px;resize:none;margin-bottom:12px;min-height:300px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+@media(max-width:640px){
+  .status-grid{grid-template-columns:1fr}
+  .phase-bar .label{width:120px;font-size:11px}
+  .topbar{position:static}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <div>
+      <h1>متتبع تقدم المشروع</h1>
+      <div class="saved" id="savedIndicator">لم يتم الحفظ بعد</div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="exportHandoff()">📤 تصدير Handoff</button>
+      <button onclick="exportJSON()">💾 نسخة احتياطية</button>
+      <button onclick="document.getElementById('importFile').click()">📥 استيراد</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      <button class="danger" onclick="resetAll()">🗑️</button>
+    </div>
+  </div>
+
+  <!-- الحالة الحالية -->
+  <section>
+    <h2>📍 الحالة الحالية</h2>
+    <div class="status-grid">
+      <div class="field">
+        <label>الأسبوع الحالي</label>
+        <input type="text" id="currentWeek" placeholder="مثال: الأسبوع 3" oninput="save()">
+      </div>
+      <div class="field">
+        <label>المرحلة الحالية</label>
+        <input type="text" id="currentPhase" placeholder="مثال: الشهر 1 — النموذج الأولي" oninput="save()">
+      </div>
+      <div class="field full">
+        <label>المهمة الحالية (ما تعمل عليه الآن)</label>
+        <input type="text" id="currentTask" placeholder="مثال: كشف بداية الكلام عبر AnalyserNode" oninput="save()">
+      </div>
+      <div class="field full">
+        <label>المهمة التالية</label>
+        <input type="text" id="nextTask" placeholder="مثال: حساب فرق التوقيت" oninput="save()">
+      </div>
+      <div class="field full">
+        <label>العوائق الحالية</label>
+        <textarea id="blockers" rows="2" placeholder="مثال: شريكي مشغول هذا الأسبوع، انتظار الإيقاع" oninput="save()"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- نظرة عامة -->
+  <section>
+    <h2>📊 نظرة عامة على التقدم</h2>
+    <div class="phase-overview" id="phaseOverview"></div>
+  </section>
+
+  <!-- المراحل والمهام -->
+  <section>
+    <h2>✅ المراحل والمهام</h2>
+    <div id="phasesContainer"></div>
+  </section>
+
+  <!-- السجل الأسبوعي -->
+  <section>
+    <h2>📝 السجل الأسبوعي <span class="badge">ماذا أنجزت</span></h2>
+    <div class="form-row">
+      <input type="date" id="logDate" style="width:140px">
+      <input type="text" id="logText" placeholder="ما تم إنجازه هذا الأسبوع..." style="flex:1">
+      <button class="primary" onclick="addLog()">إضافة</button>
+    </div>
+    <div id="logsContainer"></div>
+  </section>
+
+  <!-- القرارات -->
+  <section>
+    <h2>⚖️ قرارات مهمة <span class="badge">لا نغيرها لاحقًا</span></h2>
+    <div class="form-row">
+      <input type="text" id="decisionText" placeholder="القرار (مثال: نستخدم Tone.js وليس Howler)" style="flex:1">
+      <button class="primary" onclick="addDecision()">إضافة</button>
+    </div>
+    <div id="decisionsContainer"></div>
+  </section>
+
+  <!-- الأفكار المؤجلة -->
+  <section>
+    <h2>💡 أفكار مؤجلة <span class="badge">لا تنفذ الآن</span></h2>
+    <div class="form-row">
+      <input type="text" id="ideaText" placeholder="فكرة (مثال: وضع تعاوني بين لاعبين)" style="flex:1">
+      <button class="primary" onclick="addIdea()">إضافة</button>
+    </div>
+    <div id="ideasContainer"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">تم</div>
+
+<div class="modal" id="handoffModal">
+  <div class="modal-content">
+    <h3>Handoff — انسخ هذا في بداية المحادثة الجديدة</h3>
+    <textarea id="handoffText" readonly></textarea>
+    <div class="modal-actions">
+      <button onclick="document.getElementById('handoffModal').classList.remove('show')">إغلاق</button>
+      <button class="primary" onclick="copyHandoff()">📋 نسخ</button>
+      <button onclick="downloadHandoff()">⬇️ تنزيل .md</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'rhyme-game-tracker-v1';
+const today = () => new Date().toISOString().split('T')[0];
+
+const defaultState = {
+  currentWeek:'', currentPhase:'', currentTask:'', nextTask:'', blockers:'',
+  phases:[
+    {id:'A', title:'A — إكمال الحلقة الأساسية', goal:'20 جولة ممتعة مع ميكروفون حقيقي', open:true, tasks:[
+      {id:'a1',text:'اختبار 20 جولة متتالية بالميكروفون',done:false},
+      {id:'a2',text:'التحقق من عدالة التقييم (سماعات vs مكبرات)',done:false},
+      {id:'a3',text:'زر تشغيل/إيقاف الميكروفون',done:false},
+      {id:'a4',text:'مؤشر مستوى صوت مرئي (VU meter)',done:false},
+      {id:'a5',text:'إصلاح أي إحساس بعدم عدالة التقييم',done:false},
+      {id:'a6',text:'اختبار على 3 أجهزة مختلفة',done:false},
+      {id:'a7',text:'وضع تخطي الكلمة للمطورين',done:false},
+      {id:'a8',text:'توثيق إجراءات المعايرة في README',done:false},
+      {id:'a9',text:'شرط الخروج: 20 جولة تقول "أريد المزيد"',done:false},
+    ]},
+    {id:'B', title:'B — هيكل اللعبة الكامل', goal:'لعبة كاملة: بداية/لعب/نتيجة/إعدادات', open:false, tasks:[
+      {id:'b1',text:'فصل الكود: game.js / ui.js / audio.js / storage.js',done:false},
+      {id:'b2',text:'شاشة البداية',done:false},
+      {id:'b3',text:'شاشة النتائج',done:false},
+      {id:'b4',text:'نظام النقاط: أساس × مضاعف كومبو',done:false},
+      {id:'b5',text:'حفظ أفضل نتيجة (localStorage)',done:false},
+      {id:'b6',text:'شاشة الإعدادات (معايرة، صوت، ثيم)',done:false},
+      {id:'b7',text:'إيقاف مؤقت + خروج',done:false},
+      {id:'b8',text:'سجل الجلسات + شاشة الإحصائيات',done:false},
+      {id:'b9',text:'اختيار الإيقاع + اختيار الصعوبة',done:false},
+    ]},
+    {id:'C', title:'C — البنية التحتية للمحتوى', goal:'100 مرحلة مولّدة + 100 قافية', open:false, tasks:[
+      {id:'c1',text:'مخطط JSON للقوافي',done:false},
+      {id:'c2',text:'100 قافية فصحى موزعة على 10 مجموعات',done:false},
+      {id:'c3',text:'تصنيف الصعوبة 1-5 لكل كلمة',done:false},
+      {id:'c4',text:'5 إيقاعات اصطناعية بـ Tone.js',done:false},
+      {id:'c5',text:'ملف data/beats.json + معاينة',done:false},
+      {id:'c6',text:'مولّد مراحل (100 مرحلة تلقائي)',done:false},
+      {id:'c7',text:'تدرّج الصعوبة كل 10 مراحل',done:false},
+      {id:'c8',text:'نظام النجوم (1-3)',done:false},
+    ]},
+    {id:'D', title:'D — أنماط اللعب المتعددة', goal:'5 أنماط: حر، تحدي، بقاء، تدريب، يومي', open:false, tasks:[
+      {id:'d1',text:'الوضع الحر (Free Play)',done:false},
+      {id:'d2',text:'وضع التحدي (60 ثانية)',done:false},
+      {id:'d3',text:'شاشة اختيار النمط',done:false},
+      {id:'d4',text:'وضع البقاء (3 أخطاء)',done:false},
+      {id:'d5',text:'وضع التدريب',done:false},
+      {id:'d6',text:'التحدي اليومي (Seed ثابت)',done:false},
+      {id:'d7',text:'حفظ أفضل نتيجة لكل نمط',done:false},
+      {id:'d8',text:'شارات خاصة بكل نمط',done:false},
+    ]},
+    {id:'E', title:'E — نظام التقدم والمكافآت', goal:'XP + رتب + شارات + سلاسل', open:false, tasks:[
+      {id:'e1',text:'نظام XP (يزيد مع الدقة)',done:false},
+      {id:'e2',text:'نظام المستويات 1-50',done:false},
+      {id:'e3',text:'الرتب: برونز → أسطورة',done:false},
+      {id:'e4',text:'شريط تقدم XP',done:false},
+      {id:'e5',text:'إطار الشارات + 20 شارة',done:false},
+      {id:'e6',text:'شاشة الملف الشخصي',done:false},
+      {id:'e7',text:'تتبع السلاسل اليومية',done:false},
+    ]},
+    {id:'F', title:'F — السحابة والاجتماعي', goal:'حساب + مزامنة + لوحة صدارة + تحديات', open:false, tasks:[
+      {id:'f1',text:'مشروع Supabase + جداول users/scores/achievements',done:false},
+      {id:'f2',text:'تسجيل دخول (بريد + Google)',done:false},
+      {id:'f3',text:'شاشة الحساب + مزامنة النتائج',done:false},
+      {id:'f4',text:'استيراد النتائج المحلية عند أول دخول',done:false},
+      {id:'f5',text:'لوحة صدارة (كل الأوقات/أسبوعية/شهرية)',done:false},
+      {id:'f6',text:'تحديث تلقائي عبر Realtime',done:false},
+      {id:'f7',text:'نظام الأصدقاء',done:false},
+      {id:'f8',text:'تحدي غير متزامن + رابط مشاركة',done:false},
+    ]},
+    {id:'G', title:'G — التلميع', goal:'منتج بجودة بيتا', open:false, tasks:[
+      {id:'g1',text:'حركات وانتقالات (CSS/Framer Motion)',done:false},
+      {id:'g2',text:'مؤثرات صوتية بـ Tone.js',done:false},
+      {id:'g3',text:'تلميع الخط العربي (Tajawal + Amiri)',done:false},
+      {id:'g4',text:'تصميم متجاوب (Mobile-first)',done:false},
+      {id:'g5',text:'الوضع الليلي/النهاري',done:false},
+      {id:'g6',text:'تحسين الأداء',done:false},
+      {id:'g7',text:'إدارة الأخطاء برسائل واضحة',done:false},
+      {id:'g8',text:'إتاحة الوصول (ARIA، اختصارات)',done:false},
+      {id:'g9',text:'اختبار على 5 أجهزة',done:false},
+    ]},
+    {id:'H', title:'H — الاختبار والإطلاق', goal:'v1.0 عام + 100 لاعب أول', open:false, tasks:[
+      {id:'h1',text:'اختبار مع 20+ شخص',done:false},
+      {id:'h2',text:'نموذج ملاحظات + إصلاح أكبر 10 مشاكل',done:false},
+      {id:'h3',text:'تحليلات (Firebase/GameAnalytics)',done:false},
+      {id:'h4',text:'نشر على Vercel',done:false},
+      {id:'h5',text:'إعداد PWA',done:false},
+      {id:'h6',text:'حزمة إطلاق للتواصل الاجتماعي',done:false},
+      {id:'h7',text:'إعلان الإطلاق على Discord/Reddit/X',done:false},
+    ]},
+    {id:'I', title:'I — تركيب الصوت (عند عودة الشريك)', goal:'تجربة صوتية كاملة', open:false, tasks:[
+      {id:'i1',text:'استبدال الإيقاعات الاصطناعية بإيقاعات استوديو',done:false},
+      {id:'i2',text:'مؤثرات صوتية حقيقية',done:false},
+      {id:'i3',text:'بنك قوافي صوتي (100 كلمة)',done:false},
+      {id:'i4',text:'نمط الطرب (مصمودي، بلدي، سماعي)',done:false},
+      {id:'i5',text:'نمط الشعر (بحور)',done:false},
+      {id:'i6',text:'تعليق صوتي ديناميكي',done:false},
+      {id:'i7',text:'وضع "التسجيل" (تصدير جودة عالية)',done:false},
+      {id:'i8',text:'إعادة معايرة النوافذ للإيقاعات الحقيقية',done:false},
+    ]},
+  ],
+  logs:[], decisions:[], ideas:[],
+};
+
+/* ===== LOAD/SAVE ===== */
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    // merge with defaults (in case of schema changes)
+    return {...JSON.parse(JSON.stringify(defaultState)), ...parsed};
+  }catch(e){ return JSON.parse(JSON.stringify(defaultState)); }
+}
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const now = new Date();
+  document.getElementById('savedIndicator').textContent = 'آخر حفظ: ' + now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+}
+function saveStatus(){
+  state.currentWeek = document.getElementById('currentWeek').value;
+  state.currentPhase = document.getElementById('currentPhase').value;
+  state.currentTask = document.getElementById('currentTask').value;
+  state.nextTask = document.getElementById('nextTask').value;
+  state.blockers = document.getElementById('blockers').value;
+  save();
+}
+
+/* ===== RENDER ===== */
+function renderAll(){
+  // status fields
+  document.getElementById('currentWeek').value = state.currentWeek || '';
+  document.getElementById('currentPhase').value = state.currentPhase || '';
+  document.getElementById('currentTask').value = state.currentTask || '';
+  document.getElementById('nextTask').value = state.nextTask || '';
+  document.getElementById('blockers').value = state.blockers || '';
+  // phases
+  renderPhases();
+  renderOverview();
+  renderLogs();
+  renderDecisions();
+  renderIdeas();
+  document.getElementById('logDate').value = today();
+}
+
+function renderPhases(){
+  const c = document.getElementById('phasesContainer');
+  c.innerHTML = state.phases.map(p => {
+    const done = p.tasks.filter(t=>t.done).length;
+    const total = p.tasks.length;
+    return `
+    <div class="phase ${p.open?'open':''}" data-id="${p.id}">
+      <div class="phase-header" onclick="togglePhase('${p.id}')">
+        <div style="flex:1">
+          <h3>${p.title}</h3>
+          <div class="goal">${p.goal}</div>
+        </div>
+        <div class="meta">${done}/${total}</div>
+      </div>
+      <div class="phase-body">
+        ${p.tasks.map(t => `
+          <div class="task ${t.done?'done':''}">
+            <input type="checkbox" ${t.done?'checked':''} onclick="toggleTask('${p.id}','${t.id}',event)">
+            <span>${escapeHtml(t.text)}</span>
+            <button class="del" onclick="deleteTask('${p.id}','${t.id}',event)">✕</button>
+          </div>
+        `).join('')}
+        <div class="add-task">
+          <input type="text" placeholder="إضافة مهمة جديدة..." onkeydown="if(event.key==='Enter')addTask('${p.id}',this)">
+          <button class="small" onclick="addTask('${p.id}',this.previousElementSibling)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderOverview(){
+  document.getElementById('phaseOverview').innerHTML = state.phases.map(p=>{
+    const done = p.tasks.filter(t=>t.done).length;
+    const total = p.tasks.length;
+    const pct = total===0 ? 0 : Math.round(done/total*100);
+    return `<div class="phase-bar">
+      <div class="label">${p.title.split('—')[0].trim()}</div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+      <div class="pct">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderLogs(){
+  const c = document.getElementById('logsContainer');
+  if(state.logs.length===0){ c.innerHTML='<div style="color:var(--text-faint);font-size:13px;text-align:center;padding:12px">لا يوجد سجل بعد</div>'; return; }
+  c.innerHTML = [...state.logs].reverse().map((l,i)=>`
+    <div class="entry">
+      <div class="date">${l.date}</div>
+      <div class="body">${escapeHtml(l.text)}</div>
+      <button class="del" onclick="deleteLog(${state.logs.length-1-i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderDecisions(){
+  const c = document.getElementById('decisionsContainer');
+  if(state.decisions.length===0){ c.innerHTML='<div style="color:var(--text-faint);font-size:13px;text-align:center;padding:12px">لا قرارات بعد</div>'; return; }
+  c.innerHTML = [...state.decisions].reverse().map((d,i)=>`
+    <div class="entry decision">
+      <div class="date">${d.date}</div>
+      <div class="body">${escapeHtml(d.text)}</div>
+      <button class="del" onclick="deleteDecision(${state.decisions.length-1-i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderIdeas(){
+  const c = document.getElementById('ideasContainer');
+  if(state.ideas.length===0){ c.innerHTML='<div style="color:var(--text-faint);font-size:13px;text-align:center;padding:12px">لا أفكار مؤجلة بعد</div>'; return; }
+  c.innerHTML = [...state.ideas].reverse().map((d,i)=>`
+    <div class="entry idea">
+      <div class="date">${d.date}</div>
+      <div class="body">${escapeHtml(d.text)}</div>
+      <button class="del" onclick="deleteIdea(${state.ideas.length-1-i})">✕</button>
+    </div>
+  `).join('');
+}
+
+/* ===== ACTIONS ===== */
+function togglePhase(id){
+  const p = state.phases.find(x=>x.id===id);
+  p.open = !p.open;
+  save(); renderPhases();
+}
+function toggleTask(pid, tid, ev){
+  ev.stopPropagation();
+  const p = state.phases.find(x=>x.id===pid);
+  const t = p.tasks.find(x=>x.id===tid);
+  t.done = !t.done;
+  save(); renderPhases(); renderOverview();
+}
+function addTask(pid, input){
+  const text = input.value.trim();
+  if(!text) return;
+  const p = state.phases.find(x=>x.id===pid);
+  p.tasks.push({id:'t'+Date.now(), text, done:false});
+  input.value='';
+  save(); renderPhases(); renderOverview();
+}
+function deleteTask(pid, tid, ev){
+  ev.stopPropagation();
+  const p = state.phases.find(x=>x.id===pid);
+  p.tasks = p.tasks.filter(t=>t.id!==tid);
+  save(); renderPhases(); renderOverview();
+}
+function addLog(){
+  const date = document.getElementById('logDate').value || today();
+  const text = document.getElementById('logText').value.trim();
+  if(!text) return;
+  state.logs.push({date, text});
+  document.getElementById('logText').value='';
+  save(); renderLogs(); toast('تم إضافة السجل');
+}
+function deleteLog(i){ state.logs.splice(i,1); save(); renderLogs(); }
+function addDecision(){
+  const text = document.getElementById('decisionText').value.trim();
+  if(!text) return;
+  state.decisions.push({date:today(), text});
+  document.getElementById('decisionText').value='';
+  save(); renderDecisions(); toast('تم إضافة القرار');
+}
+function deleteDecision(i){ state.decisions.splice(i,1); save(); renderDecisions(); }
+function addIdea(){
+  const text = document.getElementById('ideaText').value.trim();
+  if(!text) return;
+  state.ideas.push({date:today(), text});
+  document.getElementById('ideaText').value='';
+  save(); renderIdeas(); toast('تم تأجيل الفكرة');
+}
+function deleteIdea(i){ state.ideas.splice(i,1); save(); renderIdeas(); }
+
+/* ===== EXPORT ===== */
+function generateHandoff(){
+  const now = new Date().toLocaleDateString('ar-EG');
+  const lines = [];
+  lines.push('# ملخص حالة المشروع — ' + now);
+  lines.push('');
+  lines.push('## معلومات سريعة');
+  lines.push('- اسم المشروع: لعبة الإيقاع والقافية العربية');
+  lines.push('- الفريق: مطوّر (أنا) + مهندس صوت (شريكي، يملك استوديو)');
+  lines.push('- الميزانية: 0$ — الوقت: ~ساعتان/يوم');
+  lines.push('- المسار التقني: HTML/JS + Tone.js → React → Supabase (لاحقًا)');
+  lines.push('');
+  lines.push('## الحالة الحالية');
+  lines.push('- الأسبوع: ' + (state.currentWeek || 'غير محدد'));
+  lines.push('- المرحلة: ' + (state.currentPhase || 'غير محددة'));
+  lines.push('- المهمة الحالية: ' + (state.currentTask || 'غير محددة'));
+  lines.push('- المهمة التالية: ' + (state.nextTask || 'غير محددة'));
+  if(state.blockers) lines.push('- العوائق: ' + state.blockers);
+  lines.push('');
+  lines.push('## ما تم إنجازه (آخر السجلات)');
+  const recentLogs = state.logs.slice(-10);
+  if(recentLogs.length===0) lines.push('- (لا سجلات بعد)');
+  else recentLogs.forEach(l=> lines.push('- [' + l.date + '] ' + l.text));
+  lines.push('');
+  lines.push('## قرارات مهمة');
+  if(state.decisions.length===0) lines.push('- (لا قرارات بعد)');
+  else state.decisions.forEach(d=> lines.push('- [' + d.date + '] ' + d.text));
+  lines.push('');
+  lines.push('## أفكار مؤجلة (لا تنفذ الآن)');
+  if(state.ideas.length===0) lines.push('- (لا أفكار مؤجلة)');
+  else state.ideas.forEach(d=> lines.push('- [' + d.date + '] ' + d.text));
+  lines.push('');
+  lines.push('## التقدم حسب المراحل');
+  state.phases.forEach(p=>{
+    const done = p.tasks.filter(t=>t.done).length;
+    lines.push('- ' + p.title + ': ' + done + '/' + p.tasks.length);
+  });
+  lines.push('');
+  lines.push('## المهام المتبقية (غير المنجزة)');
+  state.phases.forEach(p=>{
+    const pending = p.tasks.filter(t=>!t.done);
+    if(pending.length>0){
+      lines.push('### ' + p.title);
+      pending.forEach(t=> lines.push('- [ ] ' + t.text));
+    }
+  });
+  lines.push('');
+  lines.push('## ماذا أريد من المحادثة الجديدة');
+  lines.push('- (اكتب هنا ما تحتاجه: مراجعة كود، تصميم قاعدة بيانات، مساعدة في ميزة، إلخ)');
+  return lines.join('\n');
+}
+
+function exportHandoff(){
+  const md = generateHandoff();
+  document.getElementById('handoffText').value = md;
+  document.getElementById('handoffModal').classList.add('show');
+}
+function copyHandoff(){
+  const t = document.getElementById('handoffText');
+  t.select();
+  navigator.clipboard.writeText(t.value).then(()=> toast('تم النسخ ✓'));
+}
+function downloadHandoff(){
+  const md = generateHandoff();
+  downloadFile(md, 'context-handoff.md', 'text/markdown');
+  toast('تم تنزيل الملف');
+}
+function exportJSON(){
+  const data = JSON.stringify(state, null, 2);
+  downloadFile(data, 'tracker-backup-' + today() + '.json', 'application/json');
+  toast('تم تنزيل النسخة الاحتياطية');
+}
+function importJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const parsed = JSON.parse(e.target.result);
+      state = {...JSON.parse(JSON.stringify(defaultState)), ...parsed};
+      save(); renderAll(); toast('تم الاستيراد');
+    }catch(err){ alert('ملف غير صالح'); }
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+function resetAll(){
+  if(!confirm('سيتم مسح كل البيانات. متأكد؟')) return;
+  if(!confirm('آخر تأكيد: سيتم حذف كل شيء بدون إمكانية رجوع. متأكد؟')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(defaultState));
+  save(); renderAll();
+}
+
+/* ===== HELPERS ===== */
+function downloadFile(content, name, mime){
+  const blob = new Blob([content], {type: mime + ';charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2200);
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ===== WIRE UP ===== */
+['currentWeek','currentPhase','currentTask','nextTask','blockers'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', saveStatus);
+});
+
+renderAll();
+save();
+</script>
+</body>
+</html>

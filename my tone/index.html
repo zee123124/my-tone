@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        صفحة جذر للاستضافة الثابتة المجانية (GitHub Pages / Netlify / Vercel).
+        اللعبة نفسها موجودة في ./src/index.html. هذه الصفحة فقط تحوّل "/" إلى اللعبة.
+        مفيش تغيير على نطاق الـ Service Worker (المسجّل جوّه /src/).
+    -->
+    <meta http-equiv="refresh" content="0; url=./src/index.html">
+    <link rel="canonical" href="./src/index.html">
+    <title>نغمة — لعبة الإيقاع والقافية العربية</title>
+    <script>
+        // تحويل سريع + تمرير أي query/hash
+        location.replace('./src/index.html' + location.search + location.hash);
+    </script>
+</head>
+<body>
+    <p style="font-family:sans-serif;text-align:center;margin-top:3rem">
+        جارٍ فتح اللعبة… إذا لم يحدث التحويل،
+        <a href="./src/index.html">اضغط هنا لفتح اللعبة</a>.
+    </p>
+</body>
+</html>

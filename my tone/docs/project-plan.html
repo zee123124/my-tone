@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسودة مشروع | لعبة الإيقاع والقافية العربية — خارطة طريق السنة الأولى</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0c10;
+            --surface: #12151c;
+            --surface-2: #1a1e28;
+            --surface-3: #222736;
+            --border: #2a3040;
+            --text: #e8eaf0;
+            --text-dim: #9aa3b5;
+            --text-faint: #6b7488;
+            --accent: #f5a623;
+            --accent-2: #ff6b4a;
+            --green: #2ecc71;
+            --blue: #4a9eff;
+            --purple: #a855f7;
+            --red: #ef4444;
+            --radius: 14px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== LAYOUT ===== */
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+        .sidebar-header {
+            padding: 24px 20px 18px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            z-index: 2;
+        }
+
+        .sidebar-header h1 {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-header .subtitle {
+            font-size: 11px;
+            color: var(--text-faint);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-section {
+            padding: 12px 0;
+        }
+
+        .nav-section-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-faint);
+            padding: 8px 20px 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 20px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 400;
+            transition: all 0.15s;
+            border-right: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-link:hover { background: var(--surface-2); color: var(--text); }
+
+        .nav-link.active {
+            color: var(--accent);
+            background: rgba(245,166,35,0.06);
+            border-right-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-link .icon { font-size: 15px; width: 20px; text-align: center; opacity: 0.8; }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin-right: 280px;
+            flex: 1;
+            padding: 40px 48px 80px;
+            max-width: calc(100% - 280px);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+            max-width: 900px;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: rgba(245,166,35,0.1);
+            border: 1px solid rgba(245,166,35,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .section h2 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-intro {
+            font-size: 15px;
+            color: var(--text-dim);
+            margin-bottom: 28px;
+            max-width: 750px;
+            line-height: 1.8;
+        }
+
+        .section h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 32px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section h4 {
+            font-size: 15.5px;
+            font-weight: 700;
+            margin: 22px 0 10px;
+            color: var(--accent);
+        }
+
+        .section p {
+            margin-bottom: 12px;
+            color: var(--text-dim);
+            font-size: 14.5px;
+            line-height: 1.85;
+        }
+
+        .section ul, .section ol {
+            margin: 10px 0 16px 24px;
+            color: var(--text-dim);
+            font-size: 14.5px;
+        }
+
+        .section li {
+            margin-bottom: 7px;
+            line-height: 1.75;
+        }
+
+        .section strong { color: var(--text); font-weight: 700; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover { border-color: #3a4255; }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-body { font-size: 14px; color: var(--text-dim); line-height: 1.8; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .card-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        /* ===== CALLOUTS ===== */
+        .callout {
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.8;
+            border-right: 4px solid;
+        }
+
+        .callout-warning {
+            background: rgba(245,166,35,0.06);
+            border-color: var(--accent);
+            color: #e8d5a8;
+        }
+
+        .callout-info {
+            background: rgba(74,158,255,0.06);
+            border-color: var(--blue);
+            color: #b8d4f8;
+        }
+
+        .callout-success {
+            background: rgba(46,204,113,0.06);
+            border-color: var(--green);
+            color: #a8e6c4;
+        }
+
+        .callout-danger {
+            background: rgba(239,68,68,0.06);
+            border-color: var(--red);
+            color: #f0b8b8;
+        }
+
+        .callout strong { color: #fff; }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        thead { background: var(--surface-3); }
+
+        th {
+            padding: 11px 14px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim);
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: var(--surface-2); }
+
+        /* ===== TAGS ===== */
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 12px;
+            margin: 2px 3px 2px 0;
+            white-space: nowrap;
+        }
+
+        .tag-free { background: rgba(46,204,113,0.12); color: var(--green); }
+        .tag-paid { background: rgba(239,68,68,0.12); color: var(--red); }
+        .tag-freemium { background: rgba(74,158,255,0.12); color: var(--blue); }
+        .tag-later { background: rgba(168,85,247,0.12); color: var(--purple); }
+        .tag-critical { background: rgba(245,166,35,0.12); color: var(--accent); }
+
+        /* ===== TIMELINE (ROADMAP) ===== */
+        .quarter-block {
+            margin: 28px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .quarter-header {
+            background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quarter-header .q-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .quarter-header h4 {
+            margin: 0;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .quarter-header .q-goal {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        .month-block {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .month-block:last-child { border-bottom: none; }
+
+        .month-block h5 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .month-block h5 .m-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background: var(--accent);
+            color: #000;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .week-table {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .week-table th, .week-table td { padding: 8px 10px; }
+
+        /* ===== CHECKLIST ===== */
+        .checklist { list-style: none; margin: 10px 0; padding: 0; }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 7px 0;
+            font-size: 14px;
+            color: var(--text-dim);
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .checklist li:last-child { border-bottom: none; }
+
+        .checklist .check {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: transparent;
+        }
+
+        .checklist .check.done {
+            background: var(--green);
+            border-color: var(--green);
+            color: #000;
+        }
+
+        .checklist li.done-text { text-decoration: line-through; opacity: 0.5; }
+
+        /* ===== KPI CARDS ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .kpi-label { font-size: 12px; color: var(--text-faint); margin-top: 4px; }
+
+        /* ===== ROLE CARDS ===== */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .role-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            border-top: 3px solid;
+        }
+
+        .role-card.dev { border-top-color: var(--blue); }
+        .role-card.audio { border-top-color: var(--accent); }
+
+        .role-card h4 { margin-top: 0; color: var(--text); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar { width: 240px; }
+            .main { margin-right: 240px; padding: 30px 28px 60px; max-width: calc(100% - 240px); }
+            .card-grid-3 { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .app { flex-direction: column; }
+            .sidebar { position: relative; width: 100%; height: auto; border-left: none; border-bottom: 1px solid var(--border); }
+            .sidebar-header { position: static; }
+            .nav-section { display: flex; flex-wrap: wrap; padding: 8px; gap: 2px; }
+            .nav-section-title { display: none; }
+            .nav-link { padding: 8px 12px; font-size: 12px; border-right: none; border-radius: 6px; }
+            .nav-link.active { border-right: none; }
+            .main { margin-right: 0; max-width: 100%; padding: 24px 18px 60px; }
+            .section h2 { font-size: 24px; }
+            .card-grid, .card-grid-3, .role-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a4255; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>لعبة الإيقاع والقافية العربية</h1>
+            <div class="subtitle">مسودة مشروع — خارطة طريق السنة الأولى · 2026</div>
+        </div>
+
+        <nav class="nav-section">
+            <div class="nav-section-title">الرؤية</div>
+            <a class="nav-link active" onclick="showSection('overview', this)">
+                <span class="icon">◈</span> النظرة العامة والرؤية
+            </a>
+            <a class="nav-link" onclick="showSection('market', this)">
+                <span class="icon">◈</span> السوق والمنافسون
+            </a>
+
+            <div class="nav-section-title">اللعبة</div>
+            <a class="nav-link" onclick="showSection('mechanics', this)">
+                <span class="icon">◈</span> الميكانيكا الأساسية
+            </a>
+            <a class="nav-link" onclick="showSection('content', this)">
+                <span class="icon">◈</span> الأنماط واللهجات والمحتوى
+            </a>
+            <a class="nav-link" onclick="showSection('features', this)">
+                <span class="icon">◈</span> الميزات ونظام التقدم
+            </a>
+
+            <div class="nav-section-title">التنفيذ</div>
+            <a class="nav-link" onclick="showSection('tech', this)">
+                <span class="icon">◈</span> الحزمة التقنية
+            </a>
+            <a class="nav-link" onclick="showSection('roadmap', this)">
+                <span class="icon">◈</span> خارطة طريق 12 شهرًا
+            </a>
+            <a class="nav-link" onclick="showSection('team', this)">
+                <span class="icon">◈</span> الفريق والميزانية
+            </a>
+
+            <div class="nav-section-title">النمو</div>
+            <a class="nav-link" onclick="showSection('marketing', this)">
+                <span class="icon">◈</span> التسويق بدون ميزانية
+            </a>
+            <a class="nav-link" onclick="showSection('creative', this)">
+                <span class="icon">◈</span> إضافات إبداعية خارج الصندوق
+            </a>
+            <a class="nav-link" onclick="showSection('risks', this)">
+                <span class="icon">◈</span> المخاطر ومؤشرات الأداء
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: OVERVIEW -->
+        <!-- ============================================================ -->
+        <section id="overview" class="section active">
+            <div class="section-badge">الفصل الأول</div>
+            <h2>النظرة العامة <span class="highlight">والرؤية</span></h2>
+            <p class="section-intro">
+                هذه مسودة مشروع كاملة للسنة الأولى من بناء لعبة إيقاعية عربية صوتية، تجمع بين
+                ميكانيكا القافية على الإيقاع (The Rhyme Game) وثراء الأنماط الغنائية العربية
+                (راب، طرب، شعر). الملف موجه لفريق من شخصين: مطوّر (أنت) ومهندس صوت يملك استوديو،
+                بميزانية 0$ ووقت يقارب ساعتين يوميًا. الهدف ليس بناء اللعبة المثالية فورًا، بل
+                بناء <strong>حلقة لعب ممتعة</strong> يمكن توسيعها باستمرار دون أن تنهار بسبب
+                الطموح الزائد.
+            </p>
+
+            <div class="callout callout-warning">
+                <strong>المبدأ الحاكم لهذه المسودة:</strong> كل ما هو مكتوب هنا قابل للتعديل.
+                هذه ليست خطة جامدة، بل <strong>وثيقة حيّة</strong> تُراجع نهاية كل شهر. القرار
+                الوحيد غير القابل للتفاوض هو: <strong>لا تُضف ميزة جديدة قبل أن تثبت أن الحلقة
+                الأساسية ممتعة.</strong>
+            </div>
+
+            <h3>◈ الفكرة في سطر واحد</h3>
+            <div class="card">
+                <div class="card-title">لعبة صوتية عربية تُختبر فيها سرعة بديهتك وقافيتك وإحساسك
+                    بالإيقاع، عبر أنماط غنائية متعددة، مع مجتمع يتنافس ويتشارك الإبداع.</div>
+                <div class="card-body">
+                    اللاعب يسمع إيقاعًا، تظهر كلمة قافية مستهدفة، وعليه نطق قافية مناسبة
+                    <em>في اللحظة الصحيحة</em>. التوقيت يُقاس عبر الميكروفون، والنقاط تُمنح بناءً
+                    على دقة التوقيت وجودة القافية. كل نمط (راب، طرب، شعر) له إيقاعاته وقوافيه
+                    وتفريعاته الخاصة.
+                </div>
+            </div>
+
+            <h3>◈ لماذا هذه اللعبة الآن؟</h3>
+            <div class="card-grid-3">
+                <div class="card">
+                    <div class="card-title">🌍 سوق ينمو</div>
+                    <div class="card-body">منطقة الشرق الأوسط وشمال أفريقيا من أسرع أسواق الموسيقى
+                        نموًا عالميًا، والهيب هوب العربي في صعود مستمر، خاصة في الخليج والمغرب
+                        العربي.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🎯 فجوة حقيقية</div>
+                    <div class="card-body">لا توجد حاليًا لعبة عربية تجمع بين القافية الحرة على
+                        الإيقاع، والتنوع بين الراب والطرب والشعر، وتقييم الأداء الصوتي. الموجود
+                        إما تعليمي (قافية العرب) أو تدريبي (Freestyle) وليس لعبة تنافسية
+                        اجتماعية.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🎤 ميزة الفريق</div>
+                    <div class="card-body">وجود مهندس صوت باستوديو يعني أن الأصل الصوتي (الإيقاعات،
+                        القوافي المسجلة، المؤثرات) سيكون بجودة احترافية من اليوم الأول، وليس
+                        مجرد أصوات مولّدة أو مجانية.</div>
+                </div>
+            </div>
+
+            <h3>◈ المبادئ التصميمية الحاكمة</h3>
+            <div class="card">
+                <ul class="checklist" style="margin:0">
+                    <li><span class="check" onclick="toggleCheck(this)">✓</span>
+                        <span><strong>العدالة أولًا:</strong> نوافذ التوقيت يجب أن تكون واضحة
+                        ومُعايَرة لكل جهاز. اللاعب يجب أن يشعر أن الخطأ خطؤه، لا خطأ اللعبة.</span></li>
+                    <li><span class="check" onclick="toggleCheck(this)">✓</span>
+                        <span><strong>المتعة قبل المحتوى:</strong> 5 دقائق من اللعب المتكرر
+                        الممتع أهم من 100 مرحلة مملة.</span></li>
+                    <li><span class="check" onclick="toggleCheck(this)">✓</span>
+                        <span><strong>الصوت هو البطل:</strong> كل قرار تقني يخدم دقة الصوت
+                        وزمن الاستجابة. لا تتنازل عن التوقيت مقابل جمال الواجهة.</span></li>
+                    <li><span class="check" onclick="toggleCheck(this)">✓</span>
+                        <span><strong>الشفافية تبني المجتمع:</strong> طوّر علنًا. شارك ما
+                        تتعلمه، حتى لو كان بسيطًا. الجمهور يحب رحلة البناء.</span></li>
+                    <li><span class="check" onclick="toggleCheck(this)">✓</span>
+                        <span><strong>0$ ليس عائقًا، بل مُقيّد إبداعي:</strong> كل أداة مدفوعة
+                        لها بديل مجاني كافٍ للمرحلة الحالية. لا تدفع إلا عندما يصبح الدفع
+                        استثمارًا واضحًا.</span></li>
+                </ul>
+            </div>
+
+            <h3>◈ ما الذي تغيّر عن الفكرة الأصلية؟ (ملاحظة صريحة)</h3>
+            <div class="callout callout-info">
+                الفكرة الأصلية كانت تتضمن فورًا: 100 مرحلة، أوزان كلمات متغيرة (2/3/5)، تحدي
+                جماعي، لوحة صدارة عالمية، ونظام ديناميكي معقد. هذه المسودة <strong>تُعيد ترتيب
+                الأولويات</strong>: تبدأ بحلقة واحدة (راب + إيقاع واحد + كلمة قافية واحدة) وتُضيف
+                الباقي تدريجيًا فقط بعد التحقق من المتعة. هذا ليس تقليلًا من الطموح، بل
+                <strong>طريقة النجاة</strong> بميزانية 0$ ووقت محدود.
+            </div>
+
+            <div class="callout callout-success">
+                <strong>ملاحظة المهندس:</strong> أكبر خطر على هذا المشروع ليس التقنية، بل
+                <strong>توسع النطاق (Scope Creep)</strong>. أنت تملك أفكارًا رائعة أكثر من
+                كافية لسنتين. المهارة الحقيقية الآن هي <strong>الاختيار</strong>: ما الذي
+                تُبنيه أولًا، وما الذي تؤجله بثقة.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: MARKET -->
+        <!-- ============================================================ -->
+        <section id="market" class="section">
+            <div class="section-badge">الفصل الثاني</div>
+            <h2>السوق <span class="highlight">والمنافسون</span></h2>
+            <p class="section-intro">
+                فهم ما هو موجود، وما هو غائب، يحدد بدقة أين تضع نقطة تميزك. هذا الفصل ليس
+                أكاديميًا؛ إنه يُترجم مباشرة إلى قرارات تصميم وتسويق.
+            </p>
+
+            <h3>◈ المنافسون الحاليون (تحليل صريح)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اللعبة / التطبيق</th>
+                            <th>ما تفعله</th>
+                            <th>نقطة قوتها</th>
+                            <th>الفجوة التي تتركها لك</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>قافية العرب</strong></td>
+                            <td>لعبة تعليمية عن الشعر العربي الكلاسيكي (البحور، العصور، الشعراء)</td>
+                            <td>محتوى شعري ضخم، جمهور محب للشعر</td>
+                            <td>لا تعتمد على <strong>الأداء الصوتي على إيقاع</strong>، ولا على
+                                القافية الحرة، ولا على الراب أو الطرب</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Freestyle — فريستايل راب</strong></td>
+                            <td>أداة تدريب على الارتجال: مطالبات قافية + إيقاعات + تسجيل</td>
+                            <td>أكثر من 50 لغة، إيقاعات متعددة، تسجيل بلمسة</td>
+                            <td>ليست <strong>لعبة تنافسية</strong> بنظام نقاط ومراحل ولوحة صدارة
+                                عالمية؛ هي أداة تدريب فردية</td>
+                        </tr>
+                        <tr>
+                            <td><strong>غنيلي</strong></td>
+                            <td>تخمين الأغاني من اللحن</td>
+                            <td>جمهور عريض، أسلوب لعب بسيط</td>
+                            <td>لا علاقة لها بالقافية أو الإيقاع التفاعلي أو الأداء الصوتي</td>
+                        </tr>
+                        <tr>
+                            <td><strong>قل الكلمة على الإيقاع</strong></td>
+                            <td>لعبة كلمات تعرض صورًا وتختار الكلمة الصحيحة بسرعة</td>
+                            <td>موجهة للتعلم والمفردات</td>
+                            <td>تعتمد على <strong>الاختيار من صور</strong>، وليس على قول القافية
+                                أو تقييم التوقيت الصوتي</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ الفرصة الحقيقية (نقطة التميز)</h3>
+            <div class="card" style="border-right: 4px solid var(--accent);">
+                <div class="card-title">لا توجد لعبة عربية تجمع بين هذه العناصر الثلاثة معًا:</div>
+                <div class="card-body">
+                    <ol style="margin: 8px 0 0 20px;">
+                        <li><strong>ميكانيكا "القافية على الإيقاع"</strong> (توقيت + قافية،
+                            وليس اختيارًا أو تخمينًا).</li>
+                        <li><strong>تنوع الأنماط</strong>: راب بتفريعاته، طرب بإيقاعاته ومقاماته،
+                            شعر ببحوره وقوافيه.</li>
+                        <li><strong>بُعد الأداء الصوتي والمجتمعي</strong>: تقييم التوقيت،
+                            التسجيل، التحدي، لوحة الصدارة.</li>
+                    </ol>
+                    <p style="margin-top: 10px; margin-bottom: 0;">
+                        هذا الثلاثي هو <strong>خندقك الدفاعي</strong>. أي منافس مستقبلي سيحتاج
+                        إلى بناء الثلاثة معًا، وهذا يستغرق وقتًا. أنت تبدأ الآن.
+                    </p>
+                </div>
+            </div>
+
+            <h3>◈ لماذا الهيب هوب العربي؟ (ولماذا ليس فقط)</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title">📈 الهيب هوب العربي في صعود</div>
+                    <div class="card-body">السعودية وحدها لديها أكثر من 300 رابر نشط، وأرقام
+                        الاستماع تتجاوز 500 مليون سنويًا. منطقة الشرق الأوسط وشمال أفريقيا سجلت
+                        نموًا في إيرادات الموسيقى يتجاوز 15% في 2025، وهي من أسرع المناطق
+                        نموًا عالميًا. الهيب هوب والتراب ينموان بوتيرة أعلى من المتوسط في
+                        المغرب العربي.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🎼 لكن الطرب والشعر هما الهوية</div>
+                    <div class="card-body">الراب العربي نفسه يستمد قوته من <strong>الإرث
+                        الشعري</strong> (بحور، قواف، صور) ومن <strong>المقامات والإيقاعات
+                        العربية</strong> (مقام، إيقاع، داربوكة، عود). لعبة تحتوي رابًا فقط
+                        ستكون ناقصة. الطرب والشعر ليسا "إضافات"، بل هما ما يجعل اللعبة
+                        <strong>عربية حقًا</strong> وليست نسخة مترجمة.</div>
+                </div>
+            </div>
+
+            <div class="callout callout-warning">
+                <strong>تحذير تسويقي:</strong> لا تحاول منافسة التطبيقات الضخمة في البداية.
+                جمهورك الأول هو <strong>مجتمع صغير متحمس</strong>: عشاق الراب العربي،
+                والمهتمون بالشعر، واللاعبون الباحثون عن شيء جديد. ابنِ لهم، وليس "للعالم
+                أجمع" في الشهر الأول.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: MECHANICS -->
+        <!-- ============================================================ -->
+        <section id="mechanics" class="section">
+            <div class="section-badge">الفصل الثالث</div>
+            <h2>الميكانيكا <span class="highlight">الأساسية</span></h2>
+            <p class="section-intro">
+                هذه هي "الحلقة الأساسية" (Core Loop). كل شيء آخر في اللعبة يخدم هذه الحلقة أو
+                يُبنى فوقها. إذا لم تكن هذه الحلقة ممتعة، لن تنقذها أي ميزة أخرى.
+            </p>
+
+            <h3>◈ الحلقة الأساسية خطوة بخطوة</h3>
+            <div class="card">
+                <ol style="margin: 0 0 0 20px;">
+                    <li><strong>اختيار النمط:</strong> اللاعب يختار (راب / طرب / شعر) — في
+                        النسخة الأولى: راب فقط.</li>
+                    <li><strong>بدء الإيقاع:</strong> يُشغَّل إيقاع (Beat) مدته 30–60 ثانية.</li>
+                    <li><strong>ظهور الكلمة المستهدفة:</strong> تظهر كلمة قافية (أو مقطع
+                        إيقاعي) في لحظة محددة على الإيقاع.</li>
+                    <li><strong>نطق القافية:</strong> اللاعب يقول قافية مناسبة <strong>في
+                        اللحظة الصحيحة</strong> (يُكتشف بداية الكلام عبر الميكروفون، وليس
+                        التعرف على الكلمة نفسها).</li>
+                    <li><strong>التقييم:</strong> تُحسب النقاط بناءً على فرق التوقيت بين
+                        بداية كلام اللاعب ولحظة الهدف.</li>
+                    <li><strong>التكرار:</strong> تظهر الكلمة التالية، وتستمر الجولة.</li>
+                    <li><strong>النتيجة:</strong> بعد 5–10 جولات، تظهر النتيجة النهائية
+                        (دقة، أفضل كومبو، إمكانية إعادة).</li>
+                </ol>
+            </div>
+
+            <h3>◈ نوافذ التوقيت (التقييم)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التقييم</th>
+                            <th>فرق التوقيت</th>
+                            <th>ملاحظة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-critical">ممتاز</span></td>
+                            <td>≤ 50 مللي ثانية</td>
+                            <td>يُمنح أعلى النقاط + مضاعف كومبو</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-free">جيد</span></td>
+                            <td>≤ 120 مللي ثانية</td>
+                            <td>نقاط جيدة، لكن لا مضاعف</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-paid">خطأ / فوت</span></td>
+                            <td>&gt; 120 مللي ثانية أو عدم النطق</td>
+                            <td>كسر الكومبو (أو خصم بسيط)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout callout-info">
+                هذه النوافذ <strong>قابلة للمعايرة</strong>. ابدأ بها، ثم اختبرها مع لاعبين
+                حقيقيين. إذا وجدت أن الجميع يحصل على "ممتاز" بسهولة، ضيّق النافذة. إذا وجدت
+                إحباطًا، وسّعها. <strong>العدالة أهم من الصعوبة.</strong>
+            </div>
+
+            <h3>◈ كيف نضمن دقة التوقيت؟ (الجانب التقني الحاسم)</h3>
+            <p>
+                هذا هو <strong>أهم قرار تقني</strong> في المشروع. الطريقة الساذجة (استخدام
+                <code>setTimeout</code> أو <code>Date.now()</code>) ستؤدي إلى انحراف بين
+                الصوت المرئي والصوت المسموع، وهذا يقتل أي لعبة إيقاعية.
+            </p>
+            <div class="card">
+                <div class="card-title">الحل: Tone.Transport هو الساعة الوحيدة</div>
+                <div class="card-body">
+                    <ul style="margin:0 0 0 18px;">
+                        <li>استخدم <strong>Tone.Transport</strong> كمرجع زمني رئيسي. الواجهة
+                            لا تُجدول الأحداث بـ <code>setTimeout</code>، بل تتفاعل مع
+                            أحداث النقل (Transport callbacks).</li>
+                        <li>استخدم <strong><code>Tone.Draw.schedule</code></strong> لمزامنة
+                            التحديثات البصرية مع الزمن الصوتي. هذا يمنع انحراف الرسوميات عن
+                            الصوت.</li>
+                        <li>لتسجيل وقت بداية كلام اللاعب، استخدم <strong>Web Audio API</strong>
+                            (عبر <code>AudioContext.currentTime</code>) بدلًا من مؤقتات
+                            JavaScript.</li>
+                        <li>قدّم <strong>أداة معايرة (Calibration)</strong> لكل جهاز: اللاعب
+                            يضبط تأخير الصوت/الإدخال (سماعات بلوتوث تضيف 30–100 مللي ثانية).
+                            بدون هذه الأداة، سيشعر بعض اللاعبين بأن اللعبة "مكسورة".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>◈ اكتشاف بداية الكلام (بدون التعرف على الكلمة)</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p>
+                        في النسخة الأولى، <strong>لا نحتاج</strong> إلى التعرف على الكلمة
+                        المنطوقة. نحتاج فقط إلى معرفة <strong>متى بدأ اللاعب يتكلم</strong>.
+                        هذا أبسط بكثير وأكثر موثوقية:
+                    </p>
+                    <ul style="margin:0 0 0 18px;">
+                        <li>استخدم <code>AnalyserNode</code> أو <code>ScriptProcessorNode</code>
+                            (أو <code>AudioWorklet</code> لاحقًا) لمراقبة مستوى الصوت.</li>
+                        <li>عند تجاوز عتبة (Threshold) معينة، سجّل الوقت الحالي
+                            (<code>audioContext.currentTime</code>).</li>
+                        <li>قارن هذا الوقت بوقت الهدف (الذي حُسب من Tone.Transport).</li>
+                        <li>هذا يسمح باللعب حتى لو كان النطق غير واضح، ويمنع الحاجة إلى
+                            نماذج تعرف كلام معقدة في المرحلة الأولى.</li>
+                    </ul>
+                    <p style="margin-bottom:0;">
+                        <strong>الخيار الكتابي:</strong> أضف وضعًا يكتب فيه اللاعب القافية
+                        بدلًا من نطقها. هذا يوسع الجمهور (من لا يريد استخدام الميكروفون) ويسمح
+                        باختبار اللعبة حتى لو فشل الصوت على جهاز معين.
+                    </p>
+                </div>
+            </div>
+
+            <div class="callout callout-danger">
+                <strong>لا تفعل هذا:</strong> لا تحاول التعرف على الكلمة المنطوقة في النسخة
+                الأولى. نماذج التعرف على الكلام العربي (خاصة اللهجات) ليست دقيقة بما يكفي
+                لتقييم عادل، وتضيف تعقيدًا وزمن استجابة. اكتفِ بكشف <strong>بداية
+                الكلام</strong>. التعرف على الكلمة يمكن أن يكون ميزة لاحقة (وضع "تحقق من
+                القافية")، وليس أساس اللعب.
+            </div>
+
+            <h3>◈ أوزان الكلمات المتغيرة (2 / 3 / 5)</h3>
+            <div class="card">
+                <div class="card-body">
+                    الفكرة التي ذكرتها (اختيار اللاعب لعدد الكلمات في الجولة) ممتازة
+                    <strong>للتوسع</strong>، لكنها ليست ضرورية في MVP. في النسخة الأولى،
+                    اجعل الجولة <strong>كلمة واحدة كل 4 بيتات (Bar)</strong>. هذا يبني
+                    الإحساس بالإيقاع. لاحقًا، يمكنك إضافة:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li><strong>وضع 2 كلمات:</strong> كلمتان متتاليتان في كل جولة.</li>
+                        <li><strong>وضع 3 كلمات:</strong> ثلاث كلمات، ربما بترتيب قافية
+                            (AABB أو ABAB).</li>
+                        <li><strong>وضع 5 كلمات:</strong> تحدٍ متقدم، مع مضاعف نقاط أعلى.</li>
+                    </ul>
+                    هذه التعديلات بسيطة منطقيًا (تغيير في عدد الأهداف وتوقيتها)، لكنها تؤجل
+                    حتى تكون الحلقة الأساسية مستقرة.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: CONTENT -->
+        <!-- ============================================================ -->
+        <section id="content" class="section">
+            <div class="section-badge">الفصل الرابع</div>
+            <h2>الأنماط <span class="highlight">واللهجات والمحتوى</span></h2>
+            <p class="section-intro">
+                هذا هو ما يجعل اللعبة عربية، وليس مجرد نسخة مترجمة. لكن التنوع الكبير
+                (راب، طرب، شعر، ولهجات) يجب أن يُبنى <strong>طبقة فوق طبقة</strong>، وليس
+                دفعة واحدة.
+            </p>
+
+            <h3>◈ النمط الأول: الراب (نقطة البداية)</h3>
+            <div class="card">
+                <div class="card-title">لماذا الراب أولًا؟</div>
+                <div class="card-body">
+                    <ul style="margin:0 0 0 18px;">
+                        <li>الإيقاع واضح وقابل للقياس (BPM محدد، بيتات منتظمة).</li>
+                        <li>القافية فيه <strong>جوهرية ومرنة</strong>: يمكن أن تكون كلمة
+                            واحدة، أو مقطعًا، أو حتى صوتًا.</li>
+                        <li>جمهوره متحمس ومتعطش لأدوات تفاعلية.</li>
+                        <li>شريكك (مهندس الصوت) يستطيع إنتاج إيقاعات راب بجودة عالية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>التفريعات داخل الراب (للنسخة الأولى: تفريع واحد فقط)</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التفريع</th>
+                            <th>ما يعنيه</th>
+                            <th>متى نضيفه؟</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>قافية نهائية بسيطة</strong></td>
+                            <td>كلمة واحدة في نهاية كل بيت، قافية واحدة (AABB أو ABAB)</td>
+                            <td><span class="tag tag-critical">النسخة الأولى (MVP)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>قافية متعددة المقاطع</strong></td>
+                            <td>قافية من مقطعين أو أكثر (Multi-syllable rhyme)</td>
+                            <td><span class="tag tag-later">بعد التحقق</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>سكيم (Scheme)</strong></td>
+                            <td>نمط قافية داخل المقطع: AABB، ABAB، AAAA، إلخ</td>
+                            <td><span class="tag tag-later">الشهر 4–6</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>فلو (Flow)</strong></td>
+                            <td>طريقة تدفق الكلمات على الإيقاع (سرعة، توقف، تشديد)</td>
+                            <td><span class="tag tag-later">متقدم — الشهر 7+</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>لهجات (خليجي/مصري/شامي/مغاربي)</strong></td>
+                            <td>قوافٍ ومفردات من لهجات مختلفة</td>
+                            <td><span class="tag tag-later">الشهر 5–8</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ النمط الثاني: الطرب</h3>
+            <div class="card">
+                <div class="card-title">ما يجعل الطرب مختلفًا (ومثيرًا)</div>
+                <div class="card-body">
+                    الطرب ليس مجرد "إيقاع بطيء". يعتمد على:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li><strong>إيقاعات عربية (Iqa'at):</strong> مثل المصمودي، السماعي،
+                            البلدي، الدبكة، الخليجي. بعضها منتظم (8 بيتات) وبعضها مركب أو
+                            فردي (17/8، إلخ).</li>
+                        <li><strong>مقامات:</strong> مثل الحجاز، البياتي، الرست، الصبا. اللحن
+                            والمزاج يتغيران حسب المقام.</li>
+                        <li><strong>زمن مرن:</strong> في الطرب، الإحساس بالزمن قد يكون
+                            "مطاطيًا" (تأخير، تسريع، مدّ). هذا يمثل تحديًا تقنيًا: كيف
+                            نحدد "اللحظة الصحيحة" في موسيقى ليست صارمة الإيقاع؟</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="callout callout-warning">
+                <strong>تحدٍ تقني:</strong> الطرب قد لا يناسب نفس نوافذ التوقيت الصارمة
+                (50ms). قد تحتاج إلى نوافذ أوسع (100–200ms) أو تقييم مختلف (مثل "التوافق
+                مع الجملة اللحنية" بدلًا من "التوقيت على البيت"). هذا مجال بحثي وتجريبي،
+                ولهذا يُؤجل الطرب إلى ما بعد إثبات الراب.
+            </div>
+
+            <h3>◈ النمط الثالث: الشعر</h3>
+            <div class="card">
+                <div class="card-title">الشعر كإيقاع (وليس كنص فقط)</div>
+                <div class="card-body">
+                    الشعر العربي (الفصيح والنبطي) يقوم على <strong>البحور</strong> و
+                    <strong>القوافي</strong>. يمكن تحويل البيت الشعري إلى "خريطة إيقاعية":
+                    كل تفعيلة أو مقطع صوتي له زمن. اللاعب لا يقول بالضرورة بيتًا كاملًا، بل
+                    يُطلب منه إكمال <strong>قافية</strong> أو <strong>كلمة موزونة</strong>
+                    في اللحظة المناسبة.
+                    <br><br>
+                    <strong>مصادر مفيدة:</strong> مكتبات مفتوحة المصدر لتحليل العروض
+                    والقافية (مثل PyArud) وقواعد بيانات للقوافي العربية (مثل ArabicLT) يمكن
+                    أن تساعد في بناء بنك قوافٍ ذكي لاحقًا.
+                </div>
+            </div>
+
+            <h3>◈ اللهجات: خطة تدريجية</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>اللغة/اللهجة</th>
+                            <th>السبب</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>MVP</strong></td>
+                            <td>عربية فصحى مبسطة (كلمات شائعة)</td>
+                            <td>أسهل في البناء والاختبار، وتخدم جمهورًا واسعًا</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الشهر 4–6</strong></td>
+                            <td>اللهجة المصرية + الشامية</td>
+                            <td>أكبر قاعدة جماهيرية للراب في المنطقة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الشهر 7–9</strong></td>
+                            <td>الخليجية + المغاربية</td>
+                            <td>أسواق سريعة النمو (السعودية، المغرب)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الشهر 10–12</strong></td>
+                            <td>لهجات إضافية حسب تفاعل المجتمع</td>
+                            <td>توسع مدفوع بالطلب، وليس بالافتراض</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ بنك القوافي: كيف تبنيه بدون ميزانية؟</h3>
+            <div class="card">
+                <div class="card-body">
+                    <ol style="margin:0 0 0 18px;">
+                        <li><strong>ابدأ يدويًا:</strong> 50–100 كلمة لكل نمط/لهجة في
+                            البداية. هذا كافٍ لاختبار اللعبة.</li>
+                        <li><strong>استخدم مصادر مفتوحة:</strong> ArabicLT (قاعدة بيانات
+                            قوافي)، PyArud (تحليل عروضي)، وقوافي العرب (بيانات شعرية).</li>
+                        <li><strong>استعن بشريكك:</strong> يمكنه تسجيل الكلمات بصوته أو
+                            بأصوات مغنين/رابرز، لإنشاء "بنك صوتي" مميز.</li>
+                        <li><strong>لاحقًا:</strong> ابنِ أداة داخلية (أو استخدم LLM) لتوليد
+                            اقتراحات قوافٍ من كلمة معينة، مع مراجعة بشرية.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: FEATURES -->
+        <!-- ============================================================ -->
+        <section id="features" class="section">
+            <div class="section-badge">الفصل الخامس</div>
+            <h2>الميزات <span class="highlight">ونظام التقدم</span></h2>
+            <p class="section-intro">
+                هنا نضع كل الميزات التي ذكرتها، لكن <strong>مرتبة حسب الأولوية</strong>.
+                الترتيب ليس اعتباطيًا: كل ميزة لها "شرط دخول" (ما يجب أن يكون موجودًا قبلها).
+            </p>
+
+            <h3>◈ مصفوفة الميزات (الأولوية والجدوى)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الميزة</th>
+                            <th>القيمة</th>
+                            <th>التعقيد</th>
+                            <th>متى؟</th>
+                            <th>شرط الدخول</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>حلقة اللعب الأساسية (راب + إيقاع واحد + كلمة)</strong></td>
+                            <td>حرجة</td>
+                            <td>متوسط</td>
+                            <td><span class="tag tag-critical">MVP</span></td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>نظام نقاط بسيط (ممتاز/جيد/خطأ) + كومبو</td>
+                            <td>عالية</td>
+                            <td>منخفض</td>
+                            <td><span class="tag tag-critical">MVP</span></td>
+                            <td>الحلقة الأساسية تعمل</td>
+                        </tr>
+                        <tr>
+                            <td>حفظ أفضل نتيجة محليًا (localStorage)</td>
+                            <td>متوسطة</td>
+                            <td>منخفض</td>
+                            <td><span class="tag tag-critical">MVP</span></td>
+                            <td>نظام نقاط موجود</td>
+                        </tr>
+                        <tr>
+                            <td>وضع كتابي (بدون ميكروفون)</td>
+                            <td>متوسطة</td>
+                            <td>منخفض</td>
+                            <td><span class="tag tag-later">MVP+</span></td>
+                            <td>الحلقة الأساسية تعمل</td>
+                        </tr>
+                        <tr>
+                            <td>3–5 مراحل (إيقاعات/سرعات مختلفة)</td>
+                            <td>عالية</td>
+                            <td>متوسط</td>
+                            <td><span class="tag tag-later">الشهر 2–3</span></td>
+                            <td>إيقاع واحد يعمل بثبات</td>
+                        </tr>
+                        <tr>
+                            <td>100 مرحلة (توليد إجرائي)</td>
+                            <td>متوسطة</td>
+                            <td>متوسط</td>
+                            <td><span class="tag tag-later">الشهر 4–5</span></td>
+                            <td>3–5 مراحل + بنك قوافٍ كافٍ</td>
+                        </tr>
+                        <tr>
+                            <td>أوزان كلمات متغيرة (2/3/5)</td>
+                            <td>متوسطة</td>
+                            <td>منخفض</td>
+                            <td><span class="tag tag-later">الشهر 5–6</span></td>
+                            <td>الحلقة الأساسية مستقرة</td>
+                        </tr>
+                        <tr>
+                            <td>نمط الطرب + نمط الشعر</td>
+                            <td>عالية</td>
+                            <td>مرتفع</td>
+                            <td><span class="tag tag-later">الشهر 6–9</span></td>
+                            <td>الراب ناجح ومُختبر</td>
+                        </tr>
+                        <tr>
+                            <td>تحدي مع صديق (لاعب ضد لاعب)</td>
+                            <td>عالية</td>
+                            <td>مرتفع</td>
+                            <td><span class="tag tag-later">الشهر 7–10</span></td>
+                            <td>خادم (Supabase) + مطابقة أساسية</td>
+                        </tr>
+                        <tr>
+                            <td>لوحة صدارة عالمية</td>
+                            <td>عالية</td>
+                            <td>متوسط–مرتفع</td>
+                            <td><span class="tag tag-later">الشهر 8–11</span></td>
+                            <td>خادم + عدد لاعبين كافٍ</td>
+                        </tr>
+                        <tr>
+                            <td>تقييم "جودة القافية" (وليس التوقيت فقط)</td>
+                            <td>متوسطة</td>
+                            <td>مرتفع (بحثي)</td>
+                            <td><span class="tag tag-later">السنة 2</span></td>
+                            <td>بنك قوافٍ صوتي + خوارزمية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ نظام التقدم "الديناميكي" (ما الذي يعنيه فعلًا)</h3>
+            <div class="card">
+                <div class="card-body">
+                    عندما تقول "اللعبة ديناميكية تتفاعل مع المستخدم وتتغير"، هذا يمكن أن يعني
+                    أشياء كثيرة. في النسخة الأولى، اجعله يعني <strong>شيئًا واحدًا
+                    بسيطًا</strong>: صعوبة تتكيف مع أداء اللاعب.
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>إذا حصل اللاعب على "ممتاز" 3 مرات متتالية، تزيد سرعة الإيقاع
+                            قليلًا (BPM +5).</li>
+                        <li>إذا أخطأ 3 مرات متتالية، تنقص السرعة قليلًا (BPM -5) وتظهر
+                            كلمات أسهل.</li>
+                        <li>هذا يتطلب فقط تتبعًا بسيطًا لحالة اللاعب، وليس ذكاءً اصطناعيًا
+                            معقدًا.</li>
+                    </ul>
+                    <p style="margin:10px 0 0 0;">
+                        لاحقًا، يمكن أن يشمل "الديناميكي": إيقاعات تتغير، تحديات مفاجئة،
+                        قصصًا تتكيف مع اختيارات اللاعب، أو حتى توصيات بمحتوى (نمط/لهجة)
+                        بناءً على تفضيلاته.
+                    </p>
+                </div>
+            </div>
+
+            <h3>◈ نظام المكافآت (بدون اقتصاد معقد)</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title">🏅 شارات (Badges)</div>
+                    <div class="card-body">مثل "أول 10 ممتاز متتالي"، "أكملت 10 مراحل"،
+                        "لعبت بثلاث لهجات". شارات بسيطة تبني شعورًا بالإنجاز.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🔥 سلاسل (Streaks)</div>
+                    <div class="card-body">عدد الأيام المتتالية التي يلعب فيها المستخدم.
+                        هذا يبني عادة، وهو مجاني تقنيًا (مجرد تتبع تاريخ).</div>
+                </div>
+            </div>
+            <div class="callout callout-info">
+                لا تبنِ عملات افتراضية أو متجرًا في السنة الأولى. هذه تضيف تعقيدًا
+                اقتصاديًا وقانونيًا (مدفوعات، ضرائب، احتيال) لا تحتاجه الآن. ركّز على
+                <strong>المتعة والتقدم الشخصي</strong>.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: TECH -->
+        <!-- ============================================================ -->
+        <section id="tech" class="section">
+            <div class="section-badge">الفصل السادس</div>
+            <h2>الحزمة <span class="highlight">التقنية</span></h2>
+            <p class="section-intro">
+                كل قرار تقني هنا يخدم هدفًا واحدًا: <strong>صوت دقيق، بناء سريع، وتكلفة
+                0$</strong>. لا تتبنى تقنية لأنها "رائجة"، بل لأنها تحل مشكلة محددة في
+                مرحلتك الحالية.
+            </p>
+
+            <h3>◈ مسار التطوير (من النموذج إلى التطبيق)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>التقنية</th>
+                            <th>لماذا؟</th>
+                            <th>التكلفة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>النموذج الأولي (أسبوع 1–2)</strong></td>
+                            <td><strong>HTML/CSS/JS + Tone.js</strong> (ملف واحد، بدون
+                                إطار عمل)</td>
+                            <td>أسرع طريقة لإثبات أن الفكرة تعمل. لا تعقيد، لا بناء أدوات،
+                                لا خادم.</td>
+                            <td><span class="tag tag-free">0$</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MVP قابل للاختبار (الشهر 1–3)</strong></td>
+                            <td><strong>React + Tone.js + Web Audio API</strong></td>
+                            <td>واجهة أفضل، إدارة حالة، إمكانية التوسع. Tone.js يوفر
+                                جدولة دقيقة.</td>
+                            <td><span class="tag tag-free">0$</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>النسخة الاجتماعية (الشهر 7–10)</strong></td>
+                            <td><strong>Supabase</strong> (قاعدة بيانات + مصادقة + Realtime)
+                                أو <strong>Nakama</strong> (خادم ألعاب)</td>
+                            <td>لوحة صدارة، تحدي، حفظ تقدم عبر الأجهزة.</td>
+                            <td><span class="tag tag-freemium">مجاني بحدود</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>تطبيق الموبايل (السنة 1–2)</strong></td>
+                            <td><strong>Flutter + flutter_soloud</strong></td>
+                            <td>صوت منخفض التأخير، أداء جيد، كود واحد لـ Android و iOS.
+                                flutter_soloud يدعم تشغيل الصوت والتقاط الميكروفون
+                                للألعاب.</td>
+                            <td><span class="tag tag-free">0$ (أدوات)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ لماذا Tone.js؟ (وليس مجرد تشغيل ملف صوتي)</h3>
+            <div class="card">
+                <div class="card-body">
+                    Tone.js ليس مجرد "مشغل صوت". إنه يوفر:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li><strong>ساعة صوتية دقيقة:</strong> يعتمد على ساعة العتاد
+                            (Audio Clock) بدلًا من مؤقتات JavaScript، مما يقلل الانحراف.</li>
+                        <li><strong>جدولة مسبقة (Look-ahead):</strong> يجدول الأحداث قبل
+                            حدوثها، ويتعامل مع التأخير بشكل احترافي.</li>
+                        <li><strong>Tone.Transport:</strong> مرجع زمني مركزي يمكن
+                            للواجهة التفاعل معه.</li>
+                        <li><strong>Tone.Draw:</strong> لمزامنة الرسوميات مع الصوت.</li>
+                    </ul>
+                    <p style="margin:10px 0 0 0;">
+                        هذا لا يعني أن Tone.js سهل. إنه يتطلب فهمًا لكيفية عمل الصوت في
+                        المتصفح. لكنه الخيار المجاني الأفضل لبناء لعبة إيقاعية على الويب.
+                    </p>
+                </div>
+            </div>
+
+            <h3>◈ لماذا لا Base44 (المجاني)؟</h3>
+            <div class="callout callout-danger">
+                <strong>تصحيح مهم:</strong> الخطة المجانية في Base44 <strong>لا تسمح
+                بتصدير الكود</strong>. تصدير الكود متاح فقط في خطة مدفوعة (حوالي 40–50$
+                شهريًا). إذا بنيت عليها مجانًا، ستكون محبوسًا داخل المنصة، وهذا يتعارض مع
+                خطتك في أخذ الكود إلى اللابتوب. <strong>البدائل المجانية التي تسمح
+                بالتصدير:</strong> Bolt.new (تصدير ZIP مجاني)، Google AI Studio (ZIP أو
+                GitHub)، Replit (تنزيل الملفات). لكن حتى مع هذه، تذكّر أن الصوت
+                والميكروفون سيكونان محدودين لأنها تولّد تطبيقات ويب.
+            </div>
+
+            <h3>◈ الخادم: Supabase أم Nakama؟</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المعيار</th>
+                            <th>Supabase (مجاني)</th>
+                            <th>Nakama (مفتوح المصدر)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الاستخدام</strong></td>
+                            <td>قاعدة بيانات + مصادقة + Realtime + تخزين</td>
+                            <td>خادم ألعاب كامل (مطابقة، لوحات صدارة، مجموعات، جلسات)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الاستضافة</strong></td>
+                            <td>مُدارة (لا تحتاج خادمًا)</td>
+                            <td>ذاتية (تحتاج خادمًا، Docker، صيانة)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الحدود المجانية</strong></td>
+                            <td>500MB قاعدة بيانات، 200 اتصال Realtime متزامن، 2 مليون
+                                رسالة شهريًا، مشروعان يتوقفان بعد أسبوع خمول</td>
+                            <td>غير محدود من ناحية الترخيص، لكن تكلفة الخادم والوقت
+                                للصيانة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الأنسب لـ</strong></td>
+                            <td>البداية، لوحة صدارة بسيطة، تحدي غير متزامن</td>
+                            <td>تحدي متزامن معقد، عندما يصبح لديك آلاف اللاعبين</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout callout-info">
+                <strong>التوصية:</strong> ابدأ بـ Supabase المجاني عندما تصل إلى مرحلة
+                اللوحة/التحدي. لا تلمس Nakama قبل أن تصبح اللعبة أكبر من قدرة Supabase،
+                أو عندما تحتاج مطابقة فورية معقدة. Nakama يتطلب صيانة خادم، وهذا يستهلك
+                من وقتك الثمين (ساعتين يوميًا).
+            </div>
+
+            <h3>◈ الأدوات المساعدة (كلها مجانية)</h3>
+            <div class="card-grid-3">
+                <div class="card">
+                    <div class="card-title">📊 التحليلات</div>
+                    <div class="card-body">Firebase Analytics (مجاني، غير محدود في
+                        التقارير) أو GameAnalytics (مجاني حتى مليون مستخدم شهري). استخدم
+                        تتبع الأحداث البسيط (بدء جولة، إكمال، إعادة).</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🎨 التصميم</div>
+                    <div class="card-body">Figma (مجاني للفرد)، Canva (مجاني)، أو حتى
+                        الورق. لا تحتاج إلى مصمم محترف في البداية.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">💻 الكود</div>
+                    <div class="card-body">VS Code (مجاني)، Git + GitHub (مجاني)، Vercel
+                        أو Netlify للاستضافة (مجاني).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: ROADMAP -->
+        <!-- ============================================================ -->
+        <section id="roadmap" class="section">
+            <div class="section-badge">الفصل السابع</div>
+            <h2>خارطة طريق <span class="highlight">12 شهرًا</span></h2>
+            <p class="section-intro">
+                الخطة مقسمة إلى أربعة أرباع. كل ربع له هدف واحد كبير. كل شهر له هدف
+                أسبوعي واضح (ساعتان يوميًا ≈ 14 ساعة أسبوعيًا). المهام مصممة لتكون
+                <strong>قابلة للإنجاز</strong> وليست طموحة بشكل مبالغ فيه.
+            </p>
+
+            <div class="callout callout-warning">
+                <strong>قاعدة ذهبية:</strong> إذا تأخرت مهمة أسبوعية، لا تحاول تعويضها
+                بإضافة ساعات إضافية. بدلًا من ذلك، <strong>قلّص النطاق</strong> (اصنع
+                نسخة أبسط من الميزة) أو <strong>أجّلها</strong>. الاستمرارية أهم من
+                الإنجاز الكامل.
+            </div>
+
+            <!-- Q1 -->
+            <div class="quarter-block">
+                <div class="quarter-header">
+                    <div class="q-label">الربع الأول · الشهر 1–3</div>
+                    <h4>إثبات المتعة (Proof of Fun)</h4>
+                    <div class="q-goal">الهدف: بناء حلقة لعب راب واحدة، ممتعة، قابلة
+                        للتكرار، ومختبرة مع أشخاص حقيقيين.</div>
+                </div>
+
+                <div class="month-block">
+                    <h5><span class="m-num">1</span> الشهر الأول: النموذج الأولي الصوتي</h5>
+                    <p style="font-size:13px; margin-bottom:8px;">الهدف: صفحة ويب واحدة
+                        تعمل: إيقاع + مؤشر + كلمة + كشف بداية الكلام. لا واجهة جميلة، لا
+                        قاعدة بيانات، لا خادم.</p>
+                    <div class="table-wrap">
+                        <table class="week-table">
+                            <thead>
+                                <tr>
+                                    <th>الأسبوع</th>
+                                    <th>المهام</th>
+                                    <th>المخرج</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>تثبيت VS Code + Git.</li>
+                                            <li>إنشاء مشروع HTML/JS بسيط.</li>
+                                            <li>طلب إيقاع راب واحد من شريكك (30–60
+                                                ثانية، WAV/MP3).</li>
+                                            <li>قراءة أساسيات Tone.js (Transport،
+                                                Player، Draw).</li>
+                                        </ul>
+                                    </td>
+                                    <td>ملف HTML يفتح ويشغل الإيقاع</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>ربط Tone.Transport بالإيقاع.</li>
+                                            <li>إضافة مؤشر بصري يتحرك على البيتات
+                                                (Tone.Draw).</li>
+                                            <li>عرض كلمة مستهدفة في لحظة محددة.</li>
+                                        </ul>
+                                    </td>
+                                    <td>مؤشر يتحرك بشكل متزامن مع الصوت</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>طلب إذن الميكروفون (getUserMedia).</li>
+                                            <li>كشف بداية الكلام عبر AnalyserNode
+                                                (عتبة مستوى الصوت).</li>
+                                            <li>تسجيل وقت بداية الكلام ومقارنته
+                                                بالهدف.</li>
+                                        </ul>
+                                    </td>
+                                    <td>اللعبة "تسمع" بداية الكلام وتحسب فرق
+                                        التوقيت</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>إضافة تقييم بسيط (ممتاز/جيد/خطأ).</li>
+                                            <li>اختبار مع شريكك: 10 جولات.</li>
+                                            <li>تدوين الملاحظات: هل هي ممتعة؟ هل
+                                                التوقيت عادل؟</li>
+                                        </ul>
+                                    </td>
+                                    <td>قرار: نتابع بنفس الميكانيكا أم نعدّلها؟</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="callout callout-info" style="margin-top:10px;">
+                        <strong>شرط الانتقال للشهر 2:</strong> أنت وشريكك تلعبان 10 جولات
+                        وتقولان "نريد لعب المزيد". إذا لم يحدث ذلك، عدّل الميكانيكا (سرعة
+                        الإيقاع، حجم النافذة، طريقة عرض الكلمة) قبل أي شيء آخر.
+                    </div>
+                </div>
+
+                <div class="month-block">
+                    <h5><span class="m-num">2</span> الشهر الثاني: لعبة قابلة للمشاركة</h5>
+                    <p style="font-size:13px; margin-bottom:8px;">الهدف: تحويل النموذج
+                        الأولي إلى لعبة يمكن لـ 10 أشخاص خارج دائرتك لعبها.</p>
+                    <div class="table-wrap">
+                        <table class="week-table">
+                            <thead>
+                                <tr><th>الأسبوع</th><th>المهام</th><th>المخرج</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>5</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>تحويل الكود إلى React (أو إضافة بنية
+                                                بسيطة).</li>
+                                            <li>شاشة بداية + شاشة لعب + شاشة نتيجة.</li>
+                                        </ul>
+                                    </td>
+                                    <td>ثلاث شاشات أساسية</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>6</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>نظام نقاط + كومبو.</li>
+                                            <li>حفظ أفضل نتيجة في localStorage.</li>
+                                        </ul>
+                                    </td>
+                                    <td>اللاعب يرى تقدمه</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>7</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>3–5 مراحل (إيقاعات/سرعات مختلفة،
+                                                قوافٍ محددة مسبقًا).</li>
+                                            <li>وضع كتابي بسيط (اختياري).</li>
+                                        </ul>
+                                    </td>
+                                    <td>محتوى يكفي لجلسة 5–10 دقائق</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>8</strong></td>
+                                    <td>
+                                        <ul style="margin:0 0 0 14px; padding:0;">
+                                            <li>نشر اللعبة على Vercel/Netlify (رابط
+                                                عام).</li>
+                                            <li>مشاركة مع 10 أشخاص، جمع ملاحظات
+                                                (نموذج Google).</li>
+                                        </ul>
+                                    </td>
+                                    <td>بيانات حقيقية عن المتعة والوضوح</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="month-block">
+                    <h5><span class="m-num">3</span> الشهر الثالث: التلميع الأولي</h5>
+                    <p style="font-size:13px; margin-bottom:8px;">الهدف: معالجة أكبر 3
+                        مشاكل من ملاحظات اللاعبين، وبناء أساس المحتوى.</p>
+                    <div class="table-wrap">
+                        <table class="week-table">
+                            <thead>
+                                <tr><th>الأسبوع</th><th>المهام</th><th>المخرج</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>9</strong></td>
+                                    <td>تحليل الملاحظات، تحديد أكبر 3 مشاكل
+                                        (مثل: التوقيت غير عادل، الواجهة غير واضحة،
+                                        الإيقاع ممل).</td>
+                                    <td>قائمة أولويات إصلاح</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10</strong></td>
+                                    <td>إصلاح المشاكل الثلاث. إضافة أداة معايرة
+                                        (Calibration) بسيطة.</td>
+                                    <td>عدالة أفضل</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>11</strong></td>
+                                    <td>توسيع بنك القوافي إلى 50–100 كلمة. إضافة
+                                        شارات بسيطة (Badges).</td>
+                                    <td>محتوى أكبر</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>12</strong></td>
+                                    <td>مراجعة الربع الأول: ما نجح؟ ما فشل؟ تعديل
+                                        خطة الربع الثاني بناءً على البيانات.</td>
+                                    <td>قرار مستنير للمرحلة التالية</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="quarter-block">
+                <div class="quarter-header">
+                    <div class="q-label">الربع الثاني · الشهر 4–6</div>
+                    <h4>التوسع في المحتوى</h4>
+                    <div class="q-goal">الهدف: إضافة عمق للراب (لهجات، أوزان كلمات)،
+                        والبدء الفعلي بنمط الطرب أو الشعر.</div>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">4</span> الشهر الرابع: اللهجات وأوزان
+                        الكلمات</h5>
+                    <p style="font-size:13px;">إضافة اللهجة المصرية/الشامية. إضافة وضع
+                        2/3 كلمات. بناء نظام توليد مراحل إجرائي (بدلًا من 100 مرحلة
+                        يدوية).</p>
+                    <div class="table-wrap">
+                        <table class="week-table">
+                            <thead><tr><th>الأسبوع</th><th>المهام الرئيسية</th></tr></thead>
+                            <tbody>
+                                <tr><td>13–14</td><td>بنك قوافٍ للهجة المصرية (50 كلمة).
+                                    إضافة وضع 2 كلمات.</td></tr>
+                                <tr><td>15–16</td><td>نظام توليد مراحل (Procedural
+                                    Generation): يأخذ قائمة قوافٍ وإيقاعات ويولّد تسلسلًا
+                                    متزايد الصعوبة.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">5</span> الشهر الخامس: بداية الطرب</h5>
+                    <p style="font-size:13px;">اختيار إيقاع طربي واحد (مثل المصمودي أو
+                        البلدي). تجربة نوافذ توقيت أوسع (150ms). بناء 3–5 جولات
+                        تجريبية.</p>
+                    <div class="table-wrap">
+                        <table class="week-table">
+                            <thead><tr><th>الأسبوع</th><th>المهام الرئيسية</th></tr></thead>
+                            <tbody>
+                                <tr><td>17–18</td><td>طلب إيقاع طربي من شريكك. بناء
+                                    منطق الجولات الطربية (نوافذ أوسع، تقييم مختلف).</td></tr>
+                                <tr><td>19–20</td><td>اختبار الطرب مع 5 أشخاص. هل هو
+                                    ممتع؟ هل النوافذ عادلة؟</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">6</span> الشهر السادس: الشعر + التقييم
+                        النصفي</h5>
+                    <p style="font-size:13px;">إضافة نمط شعر بسيط (قافية واحدة كل بيت).
+                        مراجعة نصف سنوية شاملة: ما الذي يجب أن يتغير في الربع الثالث
+                        والرابع؟</p>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="quarter-block">
+                <div class="quarter-header">
+                    <div class="q-label">الربع الثالث · الشهر 7–9</div>
+                    <h4>الاجتماعي (اللاعب ضد اللاعب)</h4>
+                    <div class="q-goal">الهدف: إدخال الخادم، التحدي مع صديق، ولوحة صدارة
+                        أولية — لكن فقط إذا كان لديك لاعبون نشطون.</div>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">7</span> الشهر السابع: أساس الخادم</h5>
+                    <p style="font-size:13px;">إنشاء مشروع Supabase مجاني. جداول: المستخدمون،
+                        الجلسات، النتائج. ربط حفظ النتائج عبر الأجهزة.</p>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">8</span> الشهر الثامن: التحدي مع صديق</h5>
+                    <p style="font-size:13px;">نظام دعوة بسيط (رابط أو رمز). لاعب يلعب
+                        جولة، يُحفظ أداؤه، ثم يلعب صديقه ويُقارَن. لا يحتاج إلى لعب
+                        متزامن في البداية.</p>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">9</span> الشهر التاسع: لوحة الصدارة
+                        الأولية</h5>
+                    <p style="font-size:13px;">لوحة صدارة أسبوعية (وليس عالمية دائمة
+                        بعد). استخدم Supabase Realtime أو استعلامات مجدولة. راجع أداء
+                        الخادم والحدود المجانية.</p>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="quarter-block">
+                <div class="quarter-header">
+                    <div class="q-label">الربع الرابع · الشهر 10–12</div>
+                    <h4>التحضير للإطلاق العام (أو السنة الثانية)</h4>
+                    <div class="q-goal">الهدف: تلميع، اختبار واسع، تجهيز التطبيق
+                        للموبايل (أو اتخاذ قرار بشأنه)، وبناء خطة نمو حقيقية.</div>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">10</span> الشهر العاشر: التلميع والأداء</h5>
+                    <p style="font-size:13px;">تحسين الواجهة، تقليل زمن التحميل، اختبار
+                        على أجهزة متعددة (Android/iOS/متصفحات). إصلاح الأخطاء.</p>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">11</span> الشهر الحادي عشر: قرار الموبايل</h5>
+                    <p style="font-size:13px;">تقييم: هل نغلف الويب كتطبيق (Capacitor) أم
+                        نبدأ Flutter؟ إذا Flutter: بناء نموذج أولي للشاشة الرئيسية
+                        باستخدام flutter_soloud. إذا الويب: تحسين PWA.</p>
+                </div>
+                <div class="month-block">
+                    <h5><span class="m-num">12</span> الشهر الثاني عشر: مراجعة سنوية
+                        وخطة السنة الثانية</h5>
+                    <p style="font-size:13px;">تحليل كل المؤشرات (احتفاظ، جلسات، ملاحظات).
+                        تحديد ما إذا كان المشروع جاهزًا لإطلاق أوسع، أو يحتاج إلى مزيد من
+                        التلميع. كتابة خطة السنة الثانية بناءً على بيانات حقيقية.</p>
+                </div>
+            </div>
+
+            <div class="callout callout-success">
+                <strong>ملاحظة المهندس:</strong> خارطة الطريق هذه <strong>طموحة
+                جدًا</strong> لساعتين يوميًا. من المرجح أن تتأخر بعض الأشهر. هذا طبيعي.
+                المهم ليس إنجاز كل بند، بل <strong>الحفاظ على الحلقة الأساسية
+                حيّة</strong> والتقدم المستمر. إذا وصلت إلى الشهر 6 ولديك لعبة راب
+                ممتعة تعمل، فأنت في وضع أفضل من 90% من المشاريع التي توقفت بسبب الطموح
+                الزائد.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: TEAM -->
+        <!-- ============================================================ -->
+        <section id="team" class="section">
+            <div class="section-badge">الفصل الثامن</div>
+            <h2>الفريق <span class="highlight">والميزانية</span></h2>
+            <p class="section-intro">
+                فريق من شخصين، بميزانية 0$، ووقت محدود. النجاح يعتمد على تقسيم واضح
+                للأدوار، وعلى عدم تحميل أي طرف فوق طاقته.
+            </p>
+
+            <div class="role-grid">
+                <div class="role-card dev">
+                    <h4>👨‍💻 أنت — المطوّر</h4>
+                    <ul style="margin:8px 0 0 18px; font-size:13.5px; color:var(--text-dim);">
+                        <li>بناء الواجهة والمنطق (HTML/JS/React).</li>
+                        <li>دمج Tone.js و Web Audio API.</li>
+                        <li>إدارة الكود، النشر، الاختبار.</li>
+                        <li>تنسيق المهام والتواصل مع شريكك.</li>
+                        <li>اتخاذ القرارات التقنية.</li>
+                    </ul>
+                </div>
+                <div class="role-card audio">
+                    <h4>🎛️ شريكك — مهندس الصوت</h4>
+                    <ul style="margin:8px 0 0 18px; font-size:13.5px; color:var(--text-dim);">
+                        <li>إنتاج الإيقاعات (راب، طرب، شعر) بجودة استوديو.</li>
+                        <li>تسجيل بنك القوافي الصوتي.</li>
+                        <li>تصميم المؤثرات الصوتية (نجاح/فشل/كومبو).</li>
+                        <li>ضبط مستويات الصوت والتوازن.</li>
+                        <li>استشارات حول الإحساس الإيقاعي والنغمات.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>◈ ما تحتاجه من شريكك في الشهر الأول</h3>
+            <div class="card">
+                <div class="card-body">
+                    <strong>شيء واحد فقط:</strong> إيقاع راب واحد، 30–60 ثانية، بجودة
+                    استوديو، بصيغة WAV أو MP3 عالية الجودة. لا تطلب منه "كل الصوت" من
+                    اليوم الأول. اطلب هذا الإيقاع، واختبر به اللعبة. إذا نجح النموذج،
+                    يمكنه بعد ذلك إنتاج المزيد.
+                </div>
+            </div>
+
+            <h3>◈ الميزانية: 0$ — كيف؟</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>البند</th>
+                            <th>الخيار المجاني</th>
+                            <th>القيود</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الكود</td>
+                            <td>VS Code + Git + GitHub</td>
+                            <td>لا قيود جوهرية</td>
+                        </tr>
+                        <tr>
+                            <td>الاستضافة (ويب)</td>
+                            <td>Vercel / Netlify / GitHub Pages</td>
+                            <td>حدود نطاق ترددي سخية للمشاريع الصغيرة</td>
+                        </tr>
+                        <tr>
+                            <td>قاعدة البيانات/الخادم</td>
+                            <td>Supabase (خطة مجانية)</td>
+                            <td>500MB، 200 اتصال متزامن، مشروعان، توقف بعد خمول</td>
+                        </tr>
+                        <tr>
+                            <td>التحليلات</td>
+                            <td>Firebase Analytics / GameAnalytics</td>
+                            <td>Firebase: مجاني غير محدود تقارير؛ GameAnalytics: حتى
+                                مليون MAU</td>
+                        </tr>
+                        <tr>
+                            <td>التصميم</td>
+                            <td>Figma (مجاني) / Canva</td>
+                            <td>لا قيود للمشاريع الفردية</td>
+                        </tr>
+                        <tr>
+                            <td>الصوت</td>
+                            <td>استوديو شريكك</td>
+                            <td>الاستوديو موجود بالفعل</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout callout-warning">
+                <strong>متى تدفع أول دولار؟</strong> عندما تصبح هناك حاجة واضحة لا يحلها
+                البديل المجاني. أمثلة: نطاق مخصص (10–15$/سنة)، أو تجاوز حدود Supabase
+                المجانية بسبب نمو حقيقي (25$/شهر)، أو خطة Base44 للتصدير (إذا قررت
+                استخدامها رغم نصيحتي). <strong>لا تدفع قبل أن يوجد دليل على أن المشروع
+                يستحق.</strong>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: MARKETING -->
+        <!-- ============================================================ -->
+        <section id="marketing" class="section">
+            <div class="section-badge">الفصل التاسع</div>
+            <h2>التسويق <span class="highlight">بدون ميزانية</span></h2>
+            <p class="section-intro">
+                الميزانية 0$ لا تعني عدم التسويق. تعني أن التسويق سيكون <strong>بالمحتوى
+                والمجتمع والعلاقات</strong>، وليس بالإعلانات المدفوعة.
+            </p>
+
+            <h3>◈ المبدأ: الطوّر علنًا (Build in Public)</h3>
+            <div class="card">
+                <div class="card-body">
+                    شارك رحلة البناء، وليس فقط المنتج النهائي. المجتمع يحب أن يرى:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>مقاطع قصيرة من اللعبة أثناء التطوير (حتى لو كانت بسيطة).</li>
+                        <li>مشاكل تقنية وكيف حللتها.</li>
+                        <li>قرارات تصميم ولماذا اتخذتها.</li>
+                        <li>لقطات من الاستوديو مع شريكك أثناء إنتاج الإيقاعات.</li>
+                    </ul>
+                    هذا يبني <strong>علاقة</strong> قبل الإطلاق، ويخلق جمهورًا أوليًا
+                    ينتظر اللعبة.
+                </div>
+            </div>
+
+            <h3>◈ القنوات (مرتبة حسب الأولوية في السنة الأولى)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>القناة</th>
+                            <th>لماذا؟</th>
+                            <th>ماذا تنشر؟</th>
+                            <th>التكرار</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Discord</strong></td>
+                            <td>مجتمعات الراب والهيب هوب العربية نشطة. تواصل مباشر.</td>
+                            <td>تحديثات تطوير، دعوات لاختبار اللعبة، نقاشات حول القافية.</td>
+                            <td>2–3 مرات أسبوعيًا</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TikTok / Instagram Reels</strong></td>
+                            <td>مقاطع قصيرة من اللعب تنتشر بسهولة. جمهور الراب العربي
+                                كبير.</td>
+                            <td>مقاطع 15–30 ثانية: "هل تستطيع قول القافية في الوقت
+                                المناسب؟"</td>
+                            <td>3–4 مرات أسبوعيًا</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reddit</strong></td>
+                            <td>مجتمعات مثل r/ArabRap، r/ArabicMusic، r/IndieGaming.</td>
+                            <td>مشاركة التقدم، طلب ملاحظات (ليس ترويجًا صرفًا).</td>
+                            <td>أسبوعيًا</td>
+                        </tr>
+                        <tr>
+                            <td><strong>X (Twitter)</strong></td>
+                            <td>مجتمع المطورين والموسيقيين العرب.</td>
+                            <td>خيوط (Threads) عن التحديات التقنية، لقطات شاشة.</td>
+                            <td>2–3 مرات أسبوعيًا</td>
+                        </tr>
+                        <tr>
+                            <td><strong>YouTube</strong></td>
+                            <td>محتوى أطول: devlogs، شروحات، مقابلات مع شريكك.</td>
+                            <td>Devlog شهري (5–10 دقائق).</td>
+                            <td>شهريًا</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ شراكة مع صنّاع المحتوى (بدون دفع)</h3>
+            <div class="card">
+                <div class="card-body">
+                    عندما تصبح اللعبة قابلة للعب، ابحث عن:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li><strong>رابرز عرب صاعدين</strong> (لديهم 1k–50k متابع).
+                            اعرض عليهم تجربة اللعبة ونشر مقطع. لا تدفع، بل اعرض عليهم
+                            <strong>الظهور داخل اللعبة</strong> (إيقاع بصوتهم، أو
+                            "تحدي" باسمهم).</li>
+                        <li><strong>ستريمرز ألعاب عرب</strong> يلعبون ألعاب إيقاعية أو
+                            تحديات. أرسل لهم مفتاحًا مجانيًا (أو رابطًا) واطلب رأيًا
+                            صادقًا.</li>
+                        <li><strong>مجتمعات الشعر العربي</strong> على فيسبوك/تليجرام.
+                            اعرض اللعبة كأداة ممتعة لتحدي القافية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>◈ مؤشرات النجاح التسويقي (بدون ميزانية)</h3>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">50</div>
+                    <div class="kpi-label">لاعب شهريًا في الشهر 3</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">200</div>
+                    <div class="kpi-label">لاعب شهريًا في الشهر 6</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">500</div>
+                    <div class="kpi-label">لاعب شهريًا في الشهر 9</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">1,000</div>
+                    <div class="kpi-label">لاعب شهريًا في الشهر 12</div>
+                </div>
+            </div>
+            <div class="callout callout-info">
+                هذه الأرقام <strong>ليست أهدافًا ضخمة</strong>، وهي مقصودة. في السنة
+                الأولى، الهدف ليس ملايين المستخدمين، بل <strong>مجتمع صغير مخلص</strong>
+                يلعب بانتظام ويعطي ملاحظات. الأرقام الكبيرة تأتي لاحقًا إذا كانت
+                الحلقة الأساسية ممتعة حقًا.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: CREATIVE -->
+        <!-- ============================================================ -->
+        <section id="creative" class="section">
+            <div class="section-badge">الفصل العاشر</div>
+            <h2>إضافات إبداعية <span class="highlight">خارج الصندوق</span></h2>
+            <p class="section-intro">
+                هذه أفكار لا تظهر عادة في خطط الألعاب التقليدية. بعضها قد يبدو جنونيًا،
+                لكنها مصممة لتفتح أبوابًا جديدة للتميز والنمو. <strong>لا تنفذ أيًا منها
+                قبل أن تستقر الحلقة الأساسية</strong>، لكن اقرأها الآن لتلهم قراراتك
+                المستقبلية.
+            </p>
+
+            <h3>◈ 1. "غرفة الإيقاع" — تعاون مباشر مع الاستوديو</h3>
+            <div class="card">
+                <div class="card-body">
+                    بدلًا من أن تكون اللعبة مجرد "لعبة"، اجعلها <strong>بوابة إلى
+                    الاستوديو</strong>:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>اللاعب يسجل مقطع راب/غناء فوق إيقاع داخل اللعبة.</li>
+                        <li>إذا حقق نتيجة معينة، يمكنه "إرسال" المقطع إلى شريكك (مقابل
+                            رسوم رمزية أو مجانًا في البداية).</li>
+                        <li>شريكك يقوم بمiksاج بسيط ويعيد المقطع بجودة استوديو.</li>
+                        <li>هذا يحول اللعبة من منتج رقمي إلى <strong>خدمة إبداعية</strong>،
+                            ويعطي شريكك مصدر دخل موازيًا.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>◈ 2. "تحدي المجتمع" — قوافي يكتبها اللاعبون</h3>
+            <div class="card">
+                <div class="card-body">
+                    اسمح للاعبين بإضافة كلمات/قوافٍ إلى بنك القوافي (بعد مراجعة). أفضل
+                    المساهمات تُنسب لأصحابها. هذا:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>يبني ملكية مجتمعية (المستخدمون يشعرون أن اللعبة لهم).</li>
+                        <li>يوسع المحتوى بدون جهد منك.</li>
+                        <li>يخلق حلقة تغذية راجعة: اللاعبون يختبرون قوافيهم ويقترحون
+                            تعديلات.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>◈ 3. "وضع القصة" — رحلة عبر تاريخ القافية العربية</h3>
+            <div class="card">
+                <div class="card-body">
+                    بدلًا من 100 مرحلة عشوائية، اربط المراحل <strong>بقصة</strong>:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>المستوى الأول: قافية بسيطة في سوق عكاظ (شعر جاهلي).</li>
+                        <li>المستوى العشرون: قافية في زمن الراب العربي القديم.</li>
+                        <li>المستوى الخمسون: تحديات في اللهجات المختلفة (القاهرة، بيروت،
+                            الرياض، الدار البيضاء).</li>
+                        <li>المستوى المئة: "أسطورة القافية" — مزيج من كل الأنماط.</li>
+                    </ul>
+                    هذا يعطي <strong>سببًا عاطفيًا</strong> للتقدم، وليس مجرد أرقام.
+                </div>
+            </div>
+
+            <h3>◈ 4. "الراوي" — تعليق صوتي ديناميكي</h3>
+            <div class="card">
+                <div class="card-body">
+                    بدلًا من مؤثرات صوتية ثابتة، استخدم <strong>تعليقات صوتية
+                    قصيرة</strong> (من شريكك أو رابر ضيف) تتغير حسب الأداء:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>"يا سلام! ثلاث ممتاز على التوالي!"</li>
+                        <li>"قافية ضعيفة... حاول مرة أخرى."</li>
+                        <li>"أنت على وشك كسر الرقم القياسي!"</li>
+                    </ul>
+                    هذا يضيف شخصية وحيوية، ويجعل اللعبة أقل "آلية". يمكن تسجيل 50–100
+                    عبارة قصيرة واستخدامها بشكل عشوائي/سياقي.
+                </div>
+            </div>
+
+            <h3>◈ 5. "تحليل ما بعد الجولة" — لماذا فزت أو خسرت؟</h3>
+            <div class="card">
+                <div class="card-body">
+                    بعد كل جولة، اعرض <strong>مخططًا زمنيًا</strong> يوضح:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>وقت بداية كلامك مقابل وقت الهدف (بالمللي ثانية).</li>
+                        <li>أين كنت أسرع وأين أبطأ.</li>
+                        <li>اقتراح: "حاول الاستماع إلى الهاي هات (Hi-hat) قبل الكلمة".</li>
+                    </ul>
+                    هذا يحول اللعبة إلى <strong>أداة تعلم</strong>، وليس مجرد تسلية.
+                    اللاعبون الذين يشعرون أنهم يتحسنون يبقون أطول.
+                </div>
+            </div>
+
+            <h3>◈ 6. "بصمة القافية" — مشاركة قابلة للانتشار</h3>
+            <div class="card">
+                <div class="card-body">
+                    بعد جولة جيدة، ولّد <strong>صورة مشاركة</strong> تحتوي:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>نتيجتك (دقة، كومبو، عدد ممتاز).</li>
+                        <li>مقطعًا صوتيًا قصيرًا (5 ثوانٍ) من أفضل لحظة (بإذنك).</li>
+                        <li>رمز QR للتحدي (يدعو الآخرين لتجاوز نتيجتك).</li>
+                    </ul>
+                    هذه الصور تنتشر على وسائل التواصل، وتجلب لاعبين جددًا
+                    <strong>بدون تكلفة إعلانية</strong>.
+                </div>
+            </div>
+
+            <h3>◈ 7. "التحدي الأسبوعي" — قافية واحدة، عالم واحد</h3>
+            <div class="card">
+                <div class="card-body">
+                    كل أسبوع، اختر <strong>كلمة قافية واحدة</strong> (مثل "حنين"،
+                    "طريق"، "نار"). جميع اللاعبين يحاولون تقديم أفضل أداء بها. لوحة
+                    صدارة أسبوعية. الفائز يحصل على:
+                    <ul style="margin:8px 0 0 18px;">
+                        <li>ظهور اسمه في اللعبة.</li>
+                        <li>فرصة لتسجيل إيقاع مع شريكك.</li>
+                        <li>شارة خاصة.</li>
+                    </ul>
+                    هذا يخلق <strong>حدثًا متكررًا</strong> يعيد اللاعبين كل أسبوع.
+                </div>
+            </div>
+
+            <div class="callout callout-success">
+                <strong>أفكار للمستقبل البعيد (السنة 2+):</strong> وضع تعاوني (لاعبان
+                يبنيان قافية معًا)، بطولات موسمية، تكامل مع منصات البث (Spotify/Anghami)
+                لربط الأغاني بالقوافي، أو حتى نسخة "فيزيائية" (بطاقات قافية مع NFC).
+                لا تشغل بالك بها الآن. دوّنها، وعد إليها عندما تكون اللعبة مستقرة.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: RISKS & KPIs -->
+        <!-- ============================================================ -->
+        <section id="risks" class="section">
+            <div class="section-badge">الفصل الحادي عشر</div>
+            <h2>المخاطر <span class="highlight">ومؤشرات الأداء</span></h2>
+            <p class="section-intro">
+                المشاريع لا تفشل بسبب نقص الأفكار، بل بسبب مخاطر لم تُرَ. هذا الفصل
+                يضع المخاطر على الطاولة، ويحدد كيف تُقاس الصحة الحقيقية للمشروع.
+            </p>
+
+            <h3>◈ أكبر المخاطر (وكيف تخففها)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الخطر</th>
+                            <th>الاحتمال</th>
+                            <th>التأثير</th>
+                            <th>خطة التخفيف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>توسع النطاق (Scope Creep)</strong></td>
+                            <td>مرتفع جدًا</td>
+                            <td>قاتل</td>
+                            <td>الالتزام الصارم بـ MVP. أي ميزة جديدة تُدوَّن في "قائمة
+                                لاحقة" ولا تُنفذ قبل شرط الدخول.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>مشاكل التوقيت/الصوت</strong></td>
+                            <td>مرتفع</td>
+                            <td>مرتفع</td>
+                            <td>استخدام Tone.Transport + Tone.Draw. اختبار على أجهزة
+                                متعددة. أداة معايرة إلزامية.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>فقدان الحافز (Burnout)</strong></td>
+                            <td>متوسط</td>
+                            <td>مرتفع</td>
+                            <td>أهداف أسبوعية صغيرة. احتفل بالإنجازات الصغيرة. لا تعمل
+                                أكثر من ساعتين يوميًا.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>عدم اهتمام الجمهور</strong></td>
+                            <td>متوسط</td>
+                            <td>مرتفع</td>
+                            <td>اختبار مبكر مع 10 أشخاص. بناء مجتمع قبل الإطلاق. لا
+                                تفترض أن فكرتك ستعجب الجميع.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>قيود الأدوات المجانية</strong></td>
+                            <td>متوسط</td>
+                            <td>متوسط</td>
+                            <td>فهم الحدود مسبقًا (Supabase، Vercel). تصميم يتحمل
+                                التوقف المؤقت. خطة ترحيل إذا لزم الأمر.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>تعارض مع شريكك</strong></td>
+                            <td>منخفض–متوسط</td>
+                            <td>مرتفع</td>
+                            <td>توقعات واضحة مكتوبة. اجتماع شهري قصير. فضّل العلاقة
+                                على المشروع إذا لزم الأمر.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>◈ مؤشرات الأداء الحقيقية (تتجاوز "عدد اللاعبين")</h3>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">>40%</div>
+                    <div class="kpi-label">نسبة اللاعبين الذين يعيدون اللعب في اليوم
+                        التالي (D1 Retention)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">>3</div>
+                    <div class="kpi-label">متوسط عدد الجولات في الجلسة الواحدة</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">>2</div>
+                    <div class="kpi-label">متوسط عدد الجلسات الأسبوعية للمستخدم
+                        النشط</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">>60%</div>
+                    <div class="kpi-label">نسبة من يكملون الجولة الأولى بنجاح (بدون
+                        إحباط)</div>
+                </div>
+            </div>
+            <div class="callout callout-warning">
+                <strong>لا تنظر إلى عدد التسجيلات، بل إلى الاحتفاظ (Retention).</strong>
+                1000 لاعب سجلوا ولعبوا مرة واحدة ثم نسوا اللعبة، أقل قيمة من 50 لاعبًا
+                يعودون كل أسبوع. في السنة الأولى، ركّز على <strong>عمق
+                الاستخدام</strong> وليس عرضه.
+            </div>
+
+            <h3>◈ مراجعة شهرية: 5 أسئلة</h3>
+            <div class="card">
+                <ol style="margin:0 0 0 20px;">
+                    <li>هل الحلقة الأساسية لا تزال ممتعة <strong>لك</strong>؟</li>
+                    <li>ما أكبر 3 مشاكل ذكرها اللاعبون هذا الشهر؟</li>
+                    <li>هل أضفنا ميزة قبل أن نثبت أن السابقة تعمل؟ (إذا نعم، توقف).</li>
+                    <li>ما الذي أنجزناه ولم يكن مخططًا؟ (قد يكون إشارة إيجابية أو
+                        تسويفًا).</li>
+                    <li>هل نحن متحمسون للشهر القادم، أم نشعر بالإرهاق؟</li>
+                </ol>
+            </div>
+
+            <div class="callout callout-success" style="margin-top: 28px;">
+                <strong>كلمة أخيرة:</strong> هذه المسودة ليست وعدًا، بل <strong>أداة
+                تفكير</strong>. عدّلها، احذف منها، وأضف إليها. المشروع الحقيقي هو ما
+                ستبنيه أنت وشريكك، يومًا بعد يوم، على مدى سنة. الأفكار هنا كثيرة، لكن
+                النجاح سيأتي من <strong>التنفيذ المركّز</strong> على عدد قليل منها،
+                وليس من محاولة فعل كل شيء. ابدأ صغيرًا. العب. اختبر. كرر. 🚀
+            </div>
+        </section>
+        <section id="solo-addendum" class="section">
+            <div class="section-badge">الفصل 12 — إضافة 2026-11-23</div>
+            <h2>تعديل جوهري: <span class="highlight">البناء الفردي أولًا</span></h2>
+            <p class="section-intro">
+                 الشريك الموسيقي غير متاح حاليًا. القرار: بناء كل شيء لا يحتاج صوتًا حقيقيًا
+                 أولًا (22 أسبوعًا)، ثم تركيب الصوت عند عودته (4-6 أسابيع). راجع
+                <code>docs/ROADMAP.md</code> للتفاصيل الكاملة.
+            </p>
+  <div class="callout callout-info">
+    <strong>الخلاصة:</strong> 90% من المشروع لا يعتمد على الشريك. هذا يمنحك
+    ميزة: عندما يعود، ستكون اللعبة شبه مكتملة، وستحتاج منه فقط الطبقة الصوتية
+    النهائية — وهذا أسهل وأسرع بكثير من البناء المتوازي.
+  </div>
+</section>
+    </main>
+</div>
+
+<script>
+    // ===== SECTION NAVIGATION =====
+    function showSection(id, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        if (el) el.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Update URL hash without jumping
+        history.replaceState(null, null, '#' + id);
+    }
+
+    // ===== CHECKLIST TOGGLE =====
+    function toggleCheck(el) {
+        el.classList.toggle('done');
+        const li = el.closest('li');
+        if (li) li.classList.toggle('done-text');
+    }
+
+    // ===== LOAD HASH ON STARTUP =====
+    window.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash) {
+            const link = document.querySelector(`.nav-link[onclick*="'${hash}'"]`);
+            if (link) link.click();
+        }
+    });
+
+    // ===== KEYBOARD SHORTCUTS (optional) =====
+    document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key === 'ArrowLeft') {
+            const links = [...document.querySelectorAll('.nav-link')];
+            const current = links.findIndex(l => l.classList.contains('active'));
+            if (current < links.length - 1) links[current + 1].click();
+        }
+        if (e.altKey && e.key === 'ArrowRight') {
+            const links = [...document.querySelectorAll('.nav-link')];
+            const current = links.findIndex(l => l.classList.contains('active'));
+            if (current > 0) links[current - 1].click();
+        }
+    });
+  
+</script>
+
+</body>
+</html>
